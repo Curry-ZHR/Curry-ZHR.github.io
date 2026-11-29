@@ -1,4 +1,6 @@
 const $ = (id) => document.getElementById(id);
+const githubMode = location.pathname.replace(/\/$/, "").endsWith("/admin");
+let githubApi;
 const state = {
   active: "profile", revision: "", content: null, session: null, uploads: new Map(), dirty: false, busy: false
 };
@@ -90,6 +92,10 @@ function markDirty() {
 }
 
 async function api(path, { json, form } = {}) {
+  if (githubMode) {
+    githubApi ??= (await import("./github-admin.mjs")).githubAdmin();
+    return githubApi(path, { json, form });
+  }
   const headers = {};
   if (json !== undefined || form) headers["X-Site-Admin"] = "1";
   if (json !== undefined) headers["Content-Type"] = "application/json";
@@ -113,7 +119,9 @@ function showLogin(error = "") {
   $("login-screen").hidden = false;
   message($("login-status"), error, Boolean(error));
   const form = $("login-form");
-  (form.elements.username.value ? form.elements.password : form.elements.username).focus();
+  const field = githubMode ? form.elements.githubToken
+    : form.elements.username.value ? form.elements.password : form.elements.username;
+  field.focus();
 }
 
 function inputField(record, [key, label, type = "text", help], onEdit = markDirty) {
@@ -229,7 +237,10 @@ function notionFields(note, renderRecord) {
   const preview = element("div", { className: "link-list" });
   const panel = element("div", { className: "notion-panel" }, element("h2", { text: "Notion 连接" }));
   if (!state.session.notionEnabled) {
-    panel.append(element("p", { className: "field-help", text: "可直接发布公开原文链接。配置 Notion 只读集成后，可在这里选页并导入正文。" }));
+    const text = githubMode
+      ? "可直接发布公开原文链接。导入正文时，在本机后台连接 Notion、选页并预览。发布后也可在此处编辑。"
+      : "可直接发布公开原文链接。配置 Notion 只读集成后，可在这里选页并导入正文。";
+    panel.append(element("p", { className: "field-help", text }));
     return panel;
   }
   const input = element("input", { type: "search", placeholder: "搜索已共享页面，或粘贴 Notion 链接" });
@@ -409,15 +420,26 @@ async function loadSession() {
   } else await loadContent();
 }
 
-$("login-form").addEventListener("submit", async (event) => {
+const loginForm = $("login-form");
+if (githubMode) {
+  $("local-credentials").hidden = true;
+  $("github-credentials").hidden = false;
+  loginForm.elements.username.disabled = true;
+  loginForm.elements.password.disabled = true;
+  loginForm.elements.githubToken.disabled = false;
+}
+
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const submit = form.querySelector("button");
   submit.disabled = true;
   message($("login-status"), "正在登录…");
   try {
-    await api("login", { json: Object.fromEntries(new FormData(form)) });
+    const fields = Object.fromEntries(new FormData(form));
     form.elements.password.value = "";
+    form.elements.githubToken.value = "";
+    await api("login", { json: fields });
     await loadSession();
   } catch (error) {
     showLogin(error.message);

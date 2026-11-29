@@ -1,6 +1,6 @@
 import { notionClient } from "./notion.mjs";
 import { repository } from "./repository.mjs";
-import { normalizeSite } from "./schema.mjs";
+import { normalizeSite } from "../../admin/schema.mjs";
 
 export async function syncSelectedNotes(env, fetcher = fetch) {
   if (!env.NOTION_TOKEN || !env.GITHUB_TOKEN) return { published: false, synced: 0 };

@@ -4,18 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: blob:; connect-src 'self' https://api.github.com">
   <title>Harry Zhang · 网站管理</title>
-  <link rel="stylesheet" href="/admin.css">
-  <script type="module" src="/admin.js"></script>
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
 </head>
 <body>
   <main class="login-screen" id="login-screen" hidden>
     <section class="login-card" aria-labelledby="login-title">
       <div class="wordmark">Harry Zhang</div>
       <h1 id="login-title">网站管理</h1>
-      <form id="login-form">
-        <label>用户名<input name="username" autocomplete="username" required></label>
-        <label>口令<input name="password" type="password" autocomplete="current-password" required></label>
+      <form id="login-form" method="post">
+        <div id="local-credentials" class="credential-fields">
+          <label>用户名<input name="username" autocomplete="username" required></label>
+          <label>口令<input name="password" type="password" autocomplete="current-password" required></label>
+        </div>
+        <div id="github-credentials" class="credential-fields" hidden>
+          <label>GitHub 发布令牌<input name="githubToken" type="password" autocomplete="off" spellcheck="false" disabled required></label>
+          <p class="field-help">首次使用请<a href="https://github.com/settings/personal-access-tokens/new?name=Harry%20Site%20Admin&amp;target_name=Curry-ZHR&amp;contents=write" target="_blank" rel="noopener noreferrer">创建 GitHub 令牌</a>，只选择个人站仓库，授予 <strong>Contents: Read and write</strong>。令牌只保留在本次打开的页面里。</p>
+        </div>
         <button class="primary" type="submit">登录</button>
         <p id="login-status" class="status" role="status"></p>
       </form>

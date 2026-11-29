@@ -122,8 +122,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .note-content .note-depth-2 { margin-left: 2em; }
 .note-content .note-depth-3 { margin-left: 3em; }
 .note-content .note-depth-4 { margin-left: 4em; }
-.admin-entry { min-height: 100svh; }
-.admin-entry .resume-link { margin: 0 8px 16px 0; }
 @media (max-width: 540px) {
   .section-nav-inner { gap: 10px; }
   .section-links { flex-wrap: wrap; gap: 0 14px; }

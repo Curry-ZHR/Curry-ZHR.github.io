@@ -1,4 +1,4 @@
-import { AdminError, NOTE_BLOCKS, notionPageId, noteBlocks } from "./schema.mjs";
+import { AdminError, NOTE_BLOCKS, notionPageId, noteBlocks } from "../../admin/schema.mjs";
 
 const API = "https://api.notion.com/v1";
 const MAX_BLOCKS = 250;

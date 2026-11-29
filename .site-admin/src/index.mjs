@@ -1,8 +1,8 @@
 import { assertSameOrigin, login, logout, session } from "./auth.mjs";
 import { notionClient } from "./notion.mjs";
-import { publication } from "./publish.mjs";
+import { publication } from "../../admin/publish.mjs";
 import { repository } from "./repository.mjs";
-import { AdminError } from "./schema.mjs";
+import { AdminError } from "../../admin/schema.mjs";
 
 const headers = {
   "Cache-Control": "no-store",

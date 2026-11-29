@@ -4,16 +4,16 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 
 const assets = new Map([
-  ["/", ["index.html", "text/html; charset=utf-8"]],
-  ["/admin.css", ["admin.css", "text/css; charset=utf-8"]],
-  ["/admin.js", ["admin.js", "text/javascript; charset=utf-8"]]
+  ["/", ["_includes/admin.html", "text/html; charset=utf-8"]],
+  ["/admin.css", ["admin/admin.css", "text/css; charset=utf-8"]],
+  ["/admin.js", ["admin/admin.js", "text/javascript; charset=utf-8"]]
 ]);
 
 async function staticAsset(request) {
   const match = assets.get(new URL(request.url).pathname);
   if (!match) return new Response("Not found", { status: 404 });
   const [file, type] = match;
-  const body = request.method === "HEAD" ? null : await readFile(new URL(`../public/${file}`, import.meta.url));
+  const body = request.method === "HEAD" ? null : await readFile(new URL(`../../${file}`, import.meta.url));
   return new Response(body, { headers: { "Content-Type": type } });
 }
 

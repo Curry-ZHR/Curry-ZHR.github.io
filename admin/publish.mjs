@@ -34,7 +34,10 @@ function format(bytes) {
 }
 
 export async function publication(request) {
-  const form = await boundedForm(request);
+  return preparePublication(await boundedForm(request));
+}
+
+export async function preparePublication(form) {
   const payload = form.get("site");
   const revision = form.get("revision");
   if (typeof payload !== "string" || payload.length > 850_000 ||

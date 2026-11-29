@@ -1,6 +1,6 @@
 import { pbkdf2, randomBytes, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
-import { AdminError } from "./schema.mjs";
+import { AdminError } from "../../admin/schema.mjs";
 
 const TTL = 8 * 60 * 60;
 const encoder = new TextEncoder();

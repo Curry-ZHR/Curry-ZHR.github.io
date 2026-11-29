@@ -44,6 +44,7 @@ p { line-height: 1.6; }
 .login-card h1 { margin-top: 17px; }
 .login-card form { display: grid; gap: 17px; margin-top: 24px; }
 .status, .field-help, #section-description { color: var(--muted); font-size: .88rem; font-weight: 400; }
+.credential-fields { display: grid; gap: 12px; }
 .status:empty { display: none; }
 [data-error="true"] { color: #922e24 !important; }
 .topbar, .publish-bar {

@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Harry Zhang",
+    "chineseName": "张华锐",
+    "headline": "Robotics & Embodied AI",
+    "bio": "I am Harry Zhang, a MPhil student study in The Hong Kong University of Science and Technology (Guangzhou).\n\nMy research focuses on **Humanoid Robot Loco-Manipulation**, **Vision-Language-Action Models**, and **World Models**.",
+    "heroDesktop": "/images/harry-evening-lab.webp",
+    "heroMobile": "/images/harry-evening-lab-mobile.webp",
+    "resume": "/files/harry-zhang-resume.pdf"
+  },
+  "contact": {
+    "email": "hrzzhang947@gmail.com",
+    "github": "https://github.com/Curry-ZHR",
+    "scholar": "https://scholar.google.com/citations?user=03xougIAAAAJ",
+    "links": []
+  },
+  "experience": [
+    {
+      "role": "Embodied AI Algorithm Intern",
+      "organization": "iData RoboLab",
+      "text": "",
+      "period": "2026.07-present",
+      "highlights": [],
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "role": "Embodied AI Algorithm Intern",
+      "organization": "vivo Robot Lab",
+      "text": "",
+      "period": "2026.03-2026.07",
+      "highlights": [],
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "role": "Embodied AI Algorithm Intern",
+      "organization": "AIRS",
+      "text": "",
+      "period": "2026.01-2026.03",
+      "highlights": [],
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "role": "Machine Vision Engineer",
+      "organization": "Biel Crystal DataLab",
+      "text": "",
+      "period": "2024.07-2025.06",
+      "highlights": [],
+      "image": "",
+      "imageAlt": ""
+    }
+  ],
+  "education": [
+    {
+      "text": "Mphil, The Hong Kong University of Science and Technology(GuangZhou), major in **Robotics & Autonomous System**, 2025-2027",
+      "tag": "QS50",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "text": "Bachelor, Central China Normal University, major in **Computer Science**, 2020-2024",
+      "tag": "211",
+      "image": "",
+      "imageAlt": ""
+    }
+  ],
+  "awards": [
+    {
+      "text": "Led the team to **Third Place🥉** and the **Best Teleoperation Innovation Award** in the 2026 ICRA × WBCD Humanoid Logistics Picking Challenge.",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "text": "**National First Prize**(**Third Place🥉**) of the 2022 China Robot Competition(RoboCup).",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "text": "**National Second Prize** of the 2022 China Robot Competition(RoboCup).",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "text": "**National First Prize** of the 2023 China Undergraduate Computer Design Contest",
+      "image": "",
+      "imageAlt": ""
+    }
+  ],
+  "publications": [
+    {
+      "title": "RoboMemArena: A Comprehensive and Challenging Robotic Memory Benchmark",
+      "summary": "A benchmark for memory-dependent robotic manipulation, spanning 26 long-horizon tasks with keyframe annotations and real-world evaluation. The accompanying PrediMem framework combines memory-guided planning with a VLA policy to study how robots retain and use task-relevant history.",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://robomemarena.github.io/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2605.10921"
+        }
+      ],
+      "image": "",
+      "imageAlt": "",
+      "status": "preprint",
+      "authors": "",
+      "venue": ""
+    },
+    {
+      "title": "EnvTrap: Revealing the Environment-Only Attack Surface in Embodied AI via Consequence-Blind Action Execution",
+      "summary": "A diagnostic framework for evaluating how changes in the physical environment can cause unsafe actions in embodied models, without altering instructions or accessing model internals. Paired safe and trap scenarios reveal gaps in predicting action consequences and motivate a consequence-aware defense.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/forum?id=Dn8mqYHQ8S"
+        }
+      ],
+      "image": "",
+      "imageAlt": "",
+      "status": "NeurIPS 2026",
+      "authors": "",
+      "venue": ""
+    }
+  ],
+  "projects": [
+    {
+      "title": "PrediMem",
+      "summary": "A memory-aware framework that combines memory-guided planning with a vision-language-action policy for long-horizon robotic manipulation.",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://robomemarena.github.io/"
+        }
+      ],
+      "image": "",
+      "imageAlt": "",
+      "status": "Embodied AI"
+    },
+    {
+      "title": "Humanoid Logistics Picking",
+      "summary": "Led the team to third place and the Best Teleoperation Innovation Award in the Humanoid Logistics Picking Challenge.",
+      "links": [],
+      "image": "",
+      "imageAlt": "",
+      "status": "ICRA × WBCD 2026"
+    }
+  ],
+  "updates": [],
+  "life": [],
+  "notes": []
+}

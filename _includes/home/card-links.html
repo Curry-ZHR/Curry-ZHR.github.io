@@ -1,0 +1,7 @@
+{% if include.links.size > 0 %}
+<div class="paper-links">
+  {% for link in include.links %}
+  <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} ↗</a>
+  {% endfor %}
+</div>
+{% endif %}

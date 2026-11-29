@@ -1,8 +1,18 @@
 <p class="panel-kicker">Say hello</p>
 <h2 class="content-title" id="contact-title">Let's connect.</h2>
 <p class="muted">You can find me here.</p>
+{% if managed %}
+  {% assign contact = managed.contact %}
+{% else %}
+  {% assign contact = site.author %}
+  {% assign legacy_github = 'https://github.com/' | append: site.author.github %}
+{% endif %}
+{% assign email = contact.email %}
+{% assign github = legacy_github | default: contact.github %}
+{% assign scholar = contact.scholar | default: contact.googlescholar %}
 <ul class="contact-list">
-  {% if site.author.email %}<li><span>Email</span><a href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }} ↗</a></li>{% endif %}
-  {% if site.author.github %}<li><span>Code</span><a href="https://github.com/{{ site.author.github | escape }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>{% endif %}
-  {% if site.author.googlescholar %}<li><span>Research</span><a href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></li>{% endif %}
+  {% if email and email != "" %}<li><span>Email</span><a href="mailto:{{ email | escape }}">{{ email | escape }} ↗</a></li>{% endif %}
+  {% if github and github != "" %}<li><span>Code</span><a href="{{ github | escape }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>{% endif %}
+  {% if scholar and scholar != "" %}<li><span>Research</span><a href="{{ scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></li>{% endif %}
+  {% for link in contact.links %}<li><span>{{ link.label | escape }}</span><a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} ↗</a></li>{% endfor %}
 </ul>

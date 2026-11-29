@@ -1,0 +1,31 @@
+# Harry 网站后台
+
+访客继续访问 [Harry 的公开网站](https://curry-zhr.github.io/)。登录、图片上传及发布由 Node.js 后台处理。发布把内容与本次上传文件放在同一个提交中，GitHub Pages 随后构建。所有发布内容和文件都进入公开仓库和提交历史。
+
+## 在 GitHub 打开后台
+
+1. 在 GitHub 账户的 [Codespaces Secrets](https://github.com/settings/codespaces) 新建 `ADMIN_PASSWORD`，设一条专用于此后台的口令（至少 12 个字符），仅授权 `Curry-ZHR/Curry-ZHR.github.io`。
+2. 从 [后台入口](https://curry-zhr.github.io/admin/) 创建或启动该仓库的 Codespace。在 **Ports** 面板确认 8787 的可见性为 **Private**，打开「Harry 网站后台」。私有端口需要你的 GitHub 账户，后台用户名是 `Harry`。
+3. 如果 Codespaces 自带的 GitHub 凭据无法发布，在 GitHub 创建仅授权此仓库、权限为 **Contents: Read and write** 的 [fine-grained token](https://github.com/settings/personal-access-tokens/new)。把它保存为 Codespaces Secret `SITE_PUBLISH_TOKEN`，重启 Codespace 后重试发布。
+4. 选左边的模块，修改或添加条目，选择图片，然后点击 **发布到网站**。一次支持 8 个文件，单个 6 MB，总计 15 MB。简历可上传 PDF。未发布修改保存在当前编辑窗口中。
+
+后台随 Codespace 启停。可以在 [GitHub Codespaces](https://github.com/codespaces) 恢复上次的环境。公开网站由 GitHub Pages 持续提供访问。若加设或变更了 Secret，停止再启动 Codespace，让 GitHub 注入最新设置。
+
+## Notion 笔记
+
+- 只需要入口链接时，在 **笔记** 新增条目，填写你已允许访客阅读的 Notion 页面链接。
+- 需要在网站显示正文时，在 [Notion 集成设置](https://www.notion.so/profile/integrations) 创建内部集成，权限仅给 Read content。在愿意公开的页面中，通过 **Connections** 将页面共享给该集成。把集成令牌保存为只授权本仓库的 Codespaces Secret `NOTION_TOKEN`，重启 Codespace。
+- 打开后台的 **笔记**，按标题搜索已共享的页面，或粘贴 Notion 页面链接。预览后点击 **应用到当前笔记**，确认内容再发布。常用文字、标题、列表、引用、代码、链接和外链图片可导入。Notion 临时托管图片可通过后台重新上传；预览会列出跳过的块。
+- 手动更新时，在笔记里点 **检查 Notion 更新**。需要每日同步时，对选中的笔记勾选允许选项，并在本仓库的 **Settings → Secrets and variables → Actions** 设置 `NOTION_TOKEN` 和 `SITE_PUBLISH_TOKEN` 两个仓库 Secret。`Sync selected Notion notes` 工作流也可在 Actions 里手动运行。
+
+## 在自己的 Mac 上运行
+
+需要 Node.js 22 或更新版本。在仓库目录运行：
+
+```sh
+npm --prefix .site-admin ci
+npm --prefix .site-admin run setup
+npm --prefix .site-admin start
+```
+
+然后打开 [本地后台](http://127.0.0.1:8787/)。设置命令使用不回显的终端输入并写入本地忽略文件。填写发布令牌才能写入线上，Notion 令牌可以稍后再配。修改设置后重启后台。

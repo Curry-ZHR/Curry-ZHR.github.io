@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Harry Zhang · 网站管理</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <main class="login-screen" id="login-screen" hidden>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="wordmark">Harry Zhang</div>
+      <h1 id="login-title">网站管理</h1>
+      <form id="login-form">
+        <label>用户名<input name="username" autocomplete="username" required></label>
+        <label>口令<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">登录</button>
+        <p id="login-status" class="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <div id="boot-status" class="boot" role="status">正在连接后台…</div>
+  <div id="dashboard" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="wordmark">Harry Zhang</span><span class="brand-subtitle">网站管理</span></div>
+      <div class="head-actions">
+        <a id="site-link" rel="noopener noreferrer" target="_blank">查看公开站 ↗</a>
+        <button class="quiet" id="logout" type="button">退出登录</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <nav id="sections" aria-label="内容模块"></nav>
+      </aside>
+      <main class="workspace" id="workspace">
+        <div class="toolbar">
+          <div><h1 id="section-title"></h1><p id="section-description"></p></div>
+          <button id="refresh" class="quiet" type="button">重新载入</button>
+        </div>
+        <section id="editor" aria-labelledby="section-title"></section>
+      </main>
+    </div>
+    <div class="publish-bar">
+      <p id="publish-status" role="status"></p>
+      <button class="primary" type="button" id="publish">发布到网站</button>
+    </div>
+  </div>
+  <dialog id="confirm-publish">
+    <form method="dialog">
+      <h2>发布到公开网站？</h2>
+      <p>本次内容和上传文件会写入公开 GitHub 仓库，访客可阅读这些内容，提交历史也可见。</p>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>继续编辑</button>
+        <button value="publish" class="primary">确认发布</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

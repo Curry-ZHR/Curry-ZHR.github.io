@@ -1,0 +1,39 @@
+<div class="note-content">
+  {% for block in include.blocks %}
+    {% assign next_type = nil %}
+    {% unless forloop.last %}
+      {% assign next_type = include.blocks[forloop.index].type %}
+    {% endunless %}
+    {% case block.type %}
+      {% when "heading_1", "heading_2", "heading_3" %}
+      <h4>{% include home/note-runs.html runs=block.runs %}</h4>
+      {% when "bulleted_list_item", "numbered_list_item", "to_do" %}
+      {% if block.type != previous_type %}
+        {% if block.type == "numbered_list_item" %}<ol>{% else %}<ul>{% endif %}
+      {% endif %}
+      <li class="note-depth-{{ block.depth }}">
+        {%- if block.type == "to_do" -%}{% if block.checked %}☑ {% else %}☐ {% endif %}{%- endif -%}
+        {% include home/note-runs.html runs=block.runs %}
+      </li>
+      {% if block.type != next_type %}
+        {% if block.type == "numbered_list_item" %}</ol>{% else %}</ul>{% endif %}
+      {% endif %}
+      {% when "quote", "callout" %}
+      <blockquote>{% include home/note-runs.html runs=block.runs %}</blockquote>
+      {% when "code" %}
+      <pre><code>{% for run in block.runs %}{{ run.text | escape }}{% endfor %}</code></pre>
+      {% when "divider" %}
+      <hr>
+      {% when "image" %}
+      <figure>
+        {% include home/card-media.html image=block.url alt=block.alt %}
+        {% if block.runs.size > 0 %}<figcaption>{% include home/note-runs.html runs=block.runs %}</figcaption>{% endif %}
+      </figure>
+      {% when "link" %}
+      <p><a href="{{ block.url | escape }}" target="_blank" rel="noopener noreferrer">{{ block.url | escape }}</a></p>
+      {% else %}
+      <p>{% include home/note-runs.html runs=block.runs %}</p>
+    {% endcase %}
+    {% assign previous_type = block.type %}
+  {% endfor %}
+</div>

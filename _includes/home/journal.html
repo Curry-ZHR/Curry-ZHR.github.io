@@ -1,0 +1,30 @@
+{% if include.entries.size > 0 %}
+{% assign entries = include.entries | sort: 'date' | reverse %}
+<div class="work-cards journal-cards">
+  {% for entry in entries %}
+  <article class="work-card">
+    {% if entry.date and entry.date != "" %}<time class="entry-date" datetime="{{ entry.date | escape }}">{{ entry.date | escape }}</time>{% endif %}
+    {% if entry.category and entry.category != "" %}<span class="entry-category">{{ entry.category | escape }}</span>{% endif %}
+    {% if include.heading == "h4" %}
+    <h4 class="entry-title">{{ entry.title | escape }}</h4>
+    {% else %}
+    <h3>{{ entry.title | escape }}</h3>
+    {% endif %}
+    {% include home/card-media.html image=entry.image alt=entry.imageAlt %}
+    {% if entry.summary and entry.summary != "" %}<p class="entry-copy">{{ entry.summary | escape }}</p>{% endif %}
+    {% if entry.blocks.size > 0 %}
+    <details class="note-details">
+      <summary>Read note</summary>
+      {% include home/note.html blocks=entry.blocks %}
+    </details>
+    {% endif %}
+    {% include home/card-links.html links=entry.links %}
+    {% if entry.notionUrl and entry.notionUrl != "" %}
+    <p class="section-link"><a href="{{ entry.notionUrl | escape }}" target="_blank" rel="noopener noreferrer">Open in Notion ↗</a></p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">{{ include.empty | escape }}</p>
+{% endif %}

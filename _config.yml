@@ -171,6 +171,8 @@ exclude:
   - .asset-cache
   - .bundle
   - .github
+  - .site-admin
+  - .devcontainer
   - .jekyll-assets-cache
   - .sass-cache
   - assets/js/_main.js

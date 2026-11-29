@@ -1,0 +1,5 @@
+{%- assign segments = include.text | split: '**' -%}
+{%- for segment in segments -%}
+  {%- assign emphasized = forloop.index0 | modulo: 2 -%}
+  {%- if emphasized == 1 -%}<strong>{{ segment | escape }}</strong>{%- else -%}{{ segment | escape }}{%- endif -%}
+{%- endfor -%}

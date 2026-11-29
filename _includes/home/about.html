@@ -1,36 +1,76 @@
 <p class="panel-kicker">A little about me</p>
-<h2 class="content-title" id="about-title">{{ site.name | escape }} <span lang="zh">张华锐</span></h2>
+{% assign profile = managed.profile %}
+{% if managed %}
+  {% assign chinese_name = profile.chineseName %}
+  {% assign experience = managed.experience %}
+  {% assign education = managed.education %}
+  {% assign awards = managed.awards %}
+  {% assign resume = profile.resume %}
+{% else %}
+  {% assign chinese_name = '张华锐' %}
+  {% assign experience = site.data.homepage.internships | reverse %}
+  {% assign education = site.data.homepage.educations | reverse %}
+  {% assign awards = site.data.homepage.awards %}
+  {% assign resume = '/files/harry-zhang-resume.pdf?v=20261028' %}
+{% endif %}
+<h2 class="content-title" id="about-title">{{ profile.name | default: site.name | escape }} {% if chinese_name != "" %}<span lang="zh">{{ chinese_name | escape }}</span>{% endif %}</h2>
 <div class="bio">
+  {% if managed %}
+  <p class="entry-copy">{% include home/inline-text.html text=profile.bio %}</p>
+  {% else %}
   {% for paragraph in site.data.homepage.about %}{{ paragraph | escape | markdownify }}{% endfor %}
+  {% endif %}
 </div>
+{% if experience.size > 0 %}
 <section class="detail-section" id="experience">
   <h3>Experience</h3>
   <ul class="record-list">
-    {% assign experience = site.data.homepage.internships | reverse %}
     {% for item in experience %}
     <li>
-      {% if item.role %}
-      {{ item.role | escape }} at <strong>{{ item.organization | escape }}</strong>. ({{ item.period | escape }})
-      {% if item.highlights %}<ul class="experience-highlights">{% for highlight in item.highlights %}<li>{{ highlight | escape }}</li>{% endfor %}</ul>{% endif %}
+      {% if item.role and item.role != "" %}
+      {{ item.role | escape }} at <strong>{{ item.organization | escape }}</strong>{% if item.period and item.period != "" %}. ({{ item.period | escape }}){% endif %}
+      {% if item.highlights.size > 0 %}<ul class="experience-highlights">{% for highlight in item.highlights %}<li>{{ highlight | escape }}</li>{% endfor %}</ul>{% endif %}
+      {% elsif managed %}{% include home/inline-text.html text=item.text %}
       {% else %}{{ item }}{% endif %}
+      {% include home/card-media.html image=item.image alt=item.imageAlt %}
     </li>
     {% endfor %}
   </ul>
 </section>
+{% endif %}
+{% if education.size > 0 %}
 <section class="detail-section" id="educations">
   <h3>Education</h3>
   <ul class="record-list">
-    {% assign education = site.data.homepage.educations | reverse %}
-    {% for item in education %}<li>{% if item.text %}{{ item.text | escape | markdownify | remove: '<p>' | remove: '</p>' }}{% else %}{{ item | escape }}{% endif %}</li>{% endfor %}
+    {% for item in education %}
+    <li>
+      {% assign education_text = item.text | default: item %}
+      {% include home/inline-text.html text=education_text %}
+      {% include home/card-media.html image=item.image alt=item.imageAlt %}
+    </li>
+    {% endfor %}
   </ul>
 </section>
+{% endif %}
+{% if awards.size > 0 %}
 <section class="detail-section" id="awards">
   <h3>Awards</h3>
   <ul class="record-list">
-    {% for item in site.data.homepage.awards %}<li>{{ item | escape | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+    {% for item in awards %}
+    <li>
+      {% assign award_text = item.text | default: item %}
+      {% include home/inline-text.html text=award_text %}
+      {% include home/card-media.html image=item.image alt=item.imageAlt %}
+    </li>
+    {% endfor %}
   </ul>
 </section>
+{% endif %}
+{% if resume and resume != "" %}
+{% assign resume_prefix = resume | slice: 0, 1 %}
+{% if resume_prefix == '/' %}{% assign resume = resume | relative_url %}{% endif %}
 <section class="detail-section" id="cv" aria-labelledby="cv-title">
   <h3 id="cv-title">CV</h3>
-  <a class="resume-link" href="{{ '/files/harry-zhang-resume.pdf' | relative_url }}?v=20261028" target="_blank" rel="noopener noreferrer">Download Resume ↓</a>
+  <a class="resume-link" href="{{ resume | escape }}" target="_blank" rel="noopener noreferrer">Download Resume ↓</a>
 </section>
+{% endif %}

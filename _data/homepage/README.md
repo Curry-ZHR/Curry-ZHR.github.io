@@ -1,6 +1,10 @@
 # Homepage Data Folder
 
-Homepage content is maintained in these files:
+The [site admin](../../.site-admin/README.md) reads the original files below on first use.
+After a publish, `managed.json` provides the editable homepage content.
+It includes the new Projects, Updates, Life and Notes sections.
+
+Original homepage data files:
 
 - `_data/homepage/about.yml`
 - `_data/homepage/news.yml`
@@ -9,6 +13,7 @@ Homepage content is maintained in these files:
 - `_data/homepage/educations.yml`
 - `_data/homepage/internships.yml`
 - `_data/homepage/patents.yml`
+- `_data/homepage/projects.yml`
 
 Homepage will read them as:
 

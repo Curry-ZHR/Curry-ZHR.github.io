@@ -1,0 +1,6 @@
+{%- if include.image and include.image != "" -%}
+  {%- assign image_url = include.image -%}
+  {%- assign first_character = image_url | slice: 0, 1 -%}
+  {%- if first_character == "/" -%}{%- assign image_url = image_url | relative_url -%}{%- endif -%}
+  <img class="entry-image" src="{{ image_url | escape }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{%- endif -%}

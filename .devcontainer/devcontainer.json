@@ -1,0 +1,10 @@
+{
+  "name": "Harry personal site",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": { "label": "Harry 网站后台", "onAutoForward": "notify", "requireLocalPort": true }
+  },
+  "postCreateCommand": "npm --prefix .site-admin ci",
+  "postStartCommand": "bash .devcontainer/start-admin.sh"
+}

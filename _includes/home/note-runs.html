@@ -1,0 +1,11 @@
+{%- for run in include.runs -%}
+  {%- if run.url != "" -%}<a href="{{ run.url | escape }}" target="_blank" rel="noopener noreferrer">{%- endif -%}
+  {%- if run.bold -%}<strong>{%- endif -%}
+  {%- if run.italic -%}<em>{%- endif -%}
+  {%- if run.code -%}<code>{%- endif -%}
+  {{- run.text | escape -}}
+  {%- if run.code -%}</code>{%- endif -%}
+  {%- if run.italic -%}</em>{%- endif -%}
+  {%- if run.bold -%}</strong>{%- endif -%}
+  {%- if run.url != "" -%}</a>{%- endif -%}
+{%- endfor -%}

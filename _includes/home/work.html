@@ -1,26 +1,59 @@
 <p class="panel-kicker">Research &amp; projects</p>
 <h2 class="content-title" id="work-title">Publications</h2>
-{% if site.data.homepage.publications.size > 0 %}
+{% if managed %}
+  {% assign publications = managed.publications %}
+  {% assign projects = managed.projects %}
+  {% assign updates = managed.updates %}
+  {% assign scholar = managed.contact.scholar %}
+{% else %}
+  {% assign publications = site.data.homepage.publications %}
+  {% assign projects = site.data.homepage.projects %}
+  {% assign updates = site.data.homepage.news %}
+  {% assign scholar = site.author.googlescholar %}
+{% endif %}
+{% if publications.size > 0 %}
 <div class="publication-list work-cards">
-  {% for pub in site.data.homepage.publications %}
+  {% for pub in publications %}
   <article class="publication work-card">
-    {% if pub.status %}<span class="work-status">[{{ pub.status | escape }}]</span>{% endif %}
+    {% if pub.status and pub.status != "" %}<span class="work-status">[{{ pub.status | escape }}]</span>{% endif %}
     <h3>{{ pub.title | escape }}</h3>
-    {% if pub.authors %}<p>{{ pub.authors }}</p>{% endif %}
-    {% if pub.venue %}<p class="publication-venue">{{ pub.venue | escape }}</p>{% endif %}
-    {% if pub.summary %}<p>{{ pub.summary | escape }}</p>{% endif %}
-    {% if pub.links %}<div class="paper-links">{% for link in pub.links %}<a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} ↗</a>{% endfor %}</div>{% endif %}
+    {% include home/card-media.html image=pub.image alt=pub.imageAlt %}
+    {% if pub.authors and pub.authors != "" %}<p>{% include home/inline-text.html text=pub.authors %}</p>{% endif %}
+    {% if pub.venue and pub.venue != "" %}<p class="publication-venue">{{ pub.venue | escape }}</p>{% endif %}
+    {% if pub.summary and pub.summary != "" %}<p class="entry-copy">{{ pub.summary | escape }}</p>{% endif %}
+    {% include home/card-links.html links=pub.links %}
   </article>
   {% endfor %}
 </div>
 {% else %}
-<p class="work-note">I work on humanoid loco-manipulation, vision-language-action models, and world models.</p>
-<p class="muted">Selected projects and publications will be added here soon.</p>
+<p class="muted">Selected publications will appear here.</p>
 {% endif %}
-{% if site.data.homepage.news.size > 0 %}
-<section class="detail-section" id="news">
-  <h3>Updates</h3>
-  <ul class="record-list">{% for item in site.data.homepage.news %}<li><span class="muted">{{ item.date | escape }}</span> {{ item.text }}</li>{% endfor %}</ul>
+{% if scholar and scholar != "" %}<p class="section-link"><a href="{{ scholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></p>{% endif %}
+
+{% if projects.size > 0 %}
+<section class="detail-section" id="projects" aria-labelledby="projects-title">
+  <h3 id="projects-title">Selected Projects</h3>
+  <div class="work-cards">
+    {% for project in projects %}
+    <article class="work-card">
+      {% if project.status and project.status != "" %}<span class="work-status">{{ project.status | escape }}</span>{% endif %}
+      <h4 class="entry-title">{{ project.title | escape }}</h4>
+      {% include home/card-media.html image=project.image alt=project.imageAlt %}
+      {% if project.summary and project.summary != "" %}<p class="entry-copy">{{ project.summary | escape }}</p>{% endif %}
+      {% include home/card-links.html links=project.links %}
+    </article>
+    {% endfor %}
+  </div>
 </section>
 {% endif %}
-{% if site.author.googlescholar %}<p class="section-link"><a href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></p>{% endif %}
+
+<section class="detail-section" id="news" aria-labelledby="updates-title">
+  <h3 id="updates-title">Updates</h3>
+  {% if managed %}
+    {% include home/journal.html entries=updates empty="Research and site updates will appear here." heading="h4" %}
+  {% elsif updates.size > 0 %}
+    <ul class="record-list">{% for item in updates %}<li><span class="muted">{{ item.date | escape }}</span> {{ item.text | escape }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="muted">Research and site updates will appear here.</p>
+  {% endif %}
+</section>

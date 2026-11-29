@@ -1,0 +1,9 @@
+- title: "PrediMem"
+  status: "Embodied AI"
+  summary: "A memory-aware framework that combines memory-guided planning with a vision-language-action policy for long-horizon robotic manipulation."
+  links:
+    - label: "Project"
+      url: "https://robomemarena.github.io/"
+- title: "Humanoid Logistics Picking"
+  status: "ICRA × WBCD 2026"
+  summary: "Led the team to third place and the Best Teleoperation Innovation Award in the Humanoid Logistics Picking Challenge."

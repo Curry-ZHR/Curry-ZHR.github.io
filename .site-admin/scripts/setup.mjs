@@ -2,6 +2,7 @@ import { chmod, readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
 import { parseEnv } from "node:util";
+import { passwordVerifier } from "../src/auth.mjs";
 
 if (!process.stdin.isTTY) {
   console.error("Run setup in a terminal.");
@@ -38,7 +39,7 @@ try {
   const github = await secret("GitHub 发布令牌（可回车保留或跳过） ");
   const notion = await secret("Notion 只读集成令牌（可回车保留或跳过） ");
   const values = {
-    ADMIN_PASSWORD: password,
+    ADMIN_PASSWORD_HASH: await passwordVerifier(password),
     SITE_PUBLISH_TOKEN: github || current.SITE_PUBLISH_TOKEN || "",
     NOTION_TOKEN: notion || current.NOTION_TOKEN || ""
   };

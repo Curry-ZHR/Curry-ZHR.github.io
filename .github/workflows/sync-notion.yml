@@ -11,7 +11,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       SITE_PUBLISH_TOKEN: ${{ secrets.SITE_PUBLISH_TOKEN }}
       NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}

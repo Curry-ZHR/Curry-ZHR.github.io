@@ -26,5 +26,7 @@ const env = { ...siteConfig(values), ADMIN_ORIGIN: origin };
 const server = createAdminServer(app, env);
 server.listen(port, host, () => {
   console.log(`Harry site admin: ${origin}`);
-  if (!env.ADMIN_PASSWORD) console.log("Set the ADMIN_PASSWORD Codespaces secret or run npm run setup.");
+  if (!env.ADMIN_PASSWORD && !env.ADMIN_PASSWORD_HASH) {
+    console.log("Set the ADMIN_PASSWORD Codespaces secret or run npm run setup.");
+  }
 });

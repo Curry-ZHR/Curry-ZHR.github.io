@@ -1,8 +1,12 @@
-import { timingSafeEqual } from "node:crypto";
+import { pbkdf2, randomBytes, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 import { AdminError } from "./schema.mjs";
 
 const TTL = 8 * 60 * 60;
 const encoder = new TextEncoder();
+const derivePassword = promisify(pbkdf2);
+const verifierPattern = /^pbkdf2-sha256\.([0-9a-f]{32})\.([0-9a-f]{64})$/;
+const iterations = 600_000;
 const urlEncode = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 const now = () => Math.floor(Date.now() / 1000);
 
@@ -41,7 +45,21 @@ async function matches(a, b) {
 }
 
 function configured(env) {
-  return Boolean(env.ADMIN_USERNAME && env.ADMIN_PASSWORD?.length >= 12 && env.SESSION_SECRET?.length >= 32);
+  return Boolean(env.ADMIN_USERNAME && env.SESSION_SECRET?.length >= 32 &&
+    (env.ADMIN_PASSWORD?.length >= 12 || verifierPattern.test(env.ADMIN_PASSWORD_HASH ?? "")));
+}
+
+export async function passwordVerifier(password) {
+  const salt = randomBytes(16);
+  const digest = await derivePassword(password, salt, iterations, 32, "sha256");
+  return `pbkdf2-sha256.${salt.toString("hex")}.${digest.toString("hex")}`;
+}
+
+async function passwordMatches(password, env) {
+  if (env.ADMIN_PASSWORD?.length >= 12) return matches(password, env.ADMIN_PASSWORD);
+  const [, salt, digest] = verifierPattern.exec(env.ADMIN_PASSWORD_HASH);
+  const actual = await derivePassword(password, Buffer.from(salt, "hex"), iterations, 32, "sha256");
+  return timingSafeEqual(actual, Buffer.from(digest, "hex"));
 }
 
 export async function session(request, env) {
@@ -69,11 +87,11 @@ export async function login(request, env) {
       data.username.length > 100 || data.password.length > 4096) {
     throw new AdminError(401, "用户名或口令有误。");
   }
-  const [userMatches, passwordMatches] = await Promise.all([
+  const [validUsername, validPassword] = await Promise.all([
     matches(data.username, env.ADMIN_USERNAME),
-    matches(data.password, env.ADMIN_PASSWORD)
+    passwordMatches(data.password, env)
   ]);
-  if (!(userMatches && passwordMatches)) throw new AdminError(401, "用户名或口令有误。");
+  if (!(validUsername && validPassword)) throw new AdminError(401, "用户名或口令有误。");
 
   const payload = `${now() + TTL}.${urlEncode(crypto.getRandomValues(new Uint8Array(16)))}`;
   return cookie(request, env, `${payload}.${await signature(env, payload)}`, TTL);

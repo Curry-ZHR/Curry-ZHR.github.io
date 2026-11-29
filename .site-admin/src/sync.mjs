@@ -8,11 +8,10 @@ export async function syncSelectedNotes(env, fetcher = fetch) {
   const { content, revision } = await repo.read();
   const selected = content.notes.filter((note) => note.autoSync && note.notionId);
   if (!selected.length) return { published: false, synced: 0 };
-  const notion = notionClient(env, fetcher, 32);
+  const notion = notionClient(env, fetcher);
   let synced = 0;
   let failed = 0;
   for (const note of selected) {
-    if (notion.remaining() < 2) break;
     try {
       const latest = await notion.read(note.notionId);
       if (JSON.stringify(note.blocks) === JSON.stringify(latest.blocks)) continue;

@@ -31,11 +31,12 @@ function titleOf(page) {
 }
 
 export function notionClient(env, fetcher = fetch, maxRequests = 30) {
-  let requests = 0;
-  async function request(path, body) {
+  let nextRequest = 0;
+  async function request(path, body, retry = true) {
     if (!env.NOTION_TOKEN) throw new AdminError(503, "Notion 导入需要先配置只读集成，并将所选页面共享给它。");
-    if (requests >= maxRequests) throw new AdminError(413, "这次同步的 Notion 内容过多。请缩短笔记或改用公开原文链接。");
-    requests += 1;
+    const scheduled = Math.max(Date.now(), nextRequest);
+    nextRequest = scheduled + 350;
+    if (scheduled > Date.now()) await new Promise((resolve) => setTimeout(resolve, scheduled - Date.now()));
     let result;
     try {
       result = await fetcher(API + path, {
@@ -53,6 +54,13 @@ export function notionClient(env, fetcher = fetch, maxRequests = 30) {
     }
     if (result.status === 404) throw new AdminError(404, "Notion 页面无法读取。请在页面里将只读集成添加为连接。");
     if (result.status === 401 || result.status === 403) throw new AdminError(502, "Notion 拒绝了访问。请检查集成凭据和页面权限。");
+    if (result.status === 429 && retry) {
+      const delay = Number(result.headers.get("Retry-After") || 1);
+      if (delay >= 0 && delay <= 10) {
+        nextRequest = Math.max(nextRequest, Date.now() + delay * 1000);
+        return request(path, body, false);
+      }
+    }
     if (!result.ok) throw new AdminError(502, `Notion 请求失败（${result.status}）。`);
     return result.json();
   }
@@ -73,11 +81,17 @@ export function notionClient(env, fetcher = fetch, maxRequests = 30) {
     const id = notionPageId(value);
     const blocks = [];
     const skipped = new Set();
+    let requests = 0;
+    function get(path) {
+      if (requests >= maxRequests) throw new AdminError(413, "笔记嵌套内容过多。请缩短笔记或改用公开原文链接。");
+      requests += 1;
+      return request(path);
+    }
 
     async function children(blockId, depth = 0) {
       let cursor = "";
       do {
-        const page = await request(`/blocks/${blockId}/children?page_size=100${cursor}`);
+        const page = await get(`/blocks/${blockId}/children?page_size=100${cursor}`);
         for (const block of page.results) {
           if (blocks.length >= MAX_BLOCKS) {
             throw new AdminError(413, "单篇笔记最多可导入 250 个内容块。");
@@ -111,7 +125,7 @@ export function notionClient(env, fetcher = fetch, maxRequests = 30) {
       } while (cursor);
     }
 
-    const page = await request(`/pages/${id}`);
+    const page = await get(`/pages/${id}`);
     if (page.archived || page.in_trash) throw new AdminError(400, "该 Notion 页面已归档或移入回收站。");
     await children(id);
     return {
@@ -123,5 +137,5 @@ export function notionClient(env, fetcher = fetch, maxRequests = 30) {
     };
   }
 
-  return { read, search, remaining: () => maxRequests - requests };
+  return { read, search };
 }

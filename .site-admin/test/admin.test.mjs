@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { randomBytes, randomUUID } from "node:crypto";
 import { createApp } from "../src/index.mjs";
+import { passwordVerifier } from "../src/auth.mjs";
 import { createAdminServer } from "../src/server.mjs";
 import { syncSelectedNotes } from "../src/sync.mjs";
 
@@ -177,7 +178,8 @@ test("Codespaces interactions set secure host-only cookies", async () => {
   const app = createApp();
   const origin = "https://example-8787.app.github.dev";
   const allow = { limit: async () => ({ success: true }) };
-  const env = { ...settings, ADMIN_ORIGIN: origin, LOGIN_LIMIT: allow, ACCOUNT_LIMIT: allow };
+  const env = { ...settings, ADMIN_PASSWORD: undefined, ADMIN_PASSWORD_HASH: await passwordVerifier(password),
+    ADMIN_ORIGIN: origin, LOGIN_LIMIT: allow, ACCOUNT_LIMIT: allow };
   const response = await app.fetch(new Request("http://localhost:8787/api/login", {
     method: "POST",
     headers: { Origin: origin, "X-Site-Admin": "1" },

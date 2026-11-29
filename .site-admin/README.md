@@ -4,8 +4,8 @@
 
 ## 在 GitHub 打开后台
 
-1. 在 GitHub 账户的 [Codespaces Secrets](https://github.com/settings/codespaces) 新建 `ADMIN_PASSWORD`，设一条专用于此后台的口令（至少 12 个字符），仅授权 `Curry-ZHR/Curry-ZHR.github.io`。
-2. 从 [后台入口](https://curry-zhr.github.io/admin/) 创建或启动该仓库的 Codespace。在 **Ports** 面板确认 8787 的可见性为 **Private**，打开「Harry 网站后台」。私有端口需要你的 GitHub 账户，后台用户名是 `Harry`。
+1. 从 [后台入口](https://curry-zhr.github.io/admin/) 创建或启动该仓库的 Codespace。在 **Ports** 面板确认 8787 的可见性为 **Private**，打开「Harry 网站后台」。私有端口需要你的 GitHub 账户，后台用户名是 `Harry`。
+2. 仓库的 Codespaces Secret `ADMIN_PASSWORD_HASH` 可保存初始口令的核验值。如需设自己的后台口令，在 GitHub 账户的 [Codespaces Secrets](https://github.com/settings/codespaces) 新建 `ADMIN_PASSWORD`，设一条至少 12 个字符的口令，仅授权 `Curry-ZHR/Curry-ZHR.github.io`。这个口令会优先使用。
 3. 如果 Codespaces 自带的 GitHub 凭据无法发布，在 GitHub 创建仅授权此仓库、权限为 **Contents: Read and write** 的 [fine-grained token](https://github.com/settings/personal-access-tokens/new)。把它保存为 Codespaces Secret `SITE_PUBLISH_TOKEN`，重启 Codespace 后重试发布。
 4. 选左边的模块，修改或添加条目，选择图片，然后点击 **发布到网站**。一次支持 8 个文件，单个 6 MB，总计 15 MB。简历可上传 PDF。未发布修改保存在当前编辑窗口中。
 
@@ -28,4 +28,4 @@ npm --prefix .site-admin run setup
 npm --prefix .site-admin start
 ```
 
-然后打开 [本地后台](http://127.0.0.1:8787/)。设置命令使用不回显的终端输入并写入本地忽略文件。填写发布令牌才能写入线上，Notion 令牌可以稍后再配。修改设置后重启后台。
+然后打开 [本地后台](http://127.0.0.1:8787/)。设置命令使用不回显的终端输入，在本地忽略文件里保存带盐的口令核验值。填写发布令牌才能写入线上，Notion 令牌可以稍后再配。修改设置后重启后台。

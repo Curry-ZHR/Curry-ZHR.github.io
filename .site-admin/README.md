@@ -6,7 +6,7 @@
 
 1. 在 GitHub 创建 [fine-grained token](https://github.com/settings/personal-access-tokens/new?name=Harry%20Site%20Admin&target_name=Curry-ZHR&contents=write)。仓库范围选 **Only select repositories**，只添加 `Curry-ZHR/Curry-ZHR.github.io`。仓库 **Contents** 权限选 **Read and write**。
 2. 在 [在线后台](https://curry-zhr.github.io/admin/) 点 **选择其他登录方式**，输入令牌登录。点右上角 **设置密码登录**，填写用户名和密码。此浏览器会保留加密后的令牌，以后可用密码登录。其他浏览器和新的本地用户名需要分别绑定令牌。
-3. 选左边的模块，修改或添加条目，选择图片，然后点击 **发布到网站**。一次支持 9 个文件，单个 6 MB。生活日常可单发文字、单发照片或同时发布，每条可添加最多 9 张照片。动态用于职业变动、工作项目和论文进展。简历可上传 PDF。
+3. 选左边的模块，修改或添加条目，选择图片，然后点击 **发布到网站**。一次支持 9 个文件，单个 6 MB。生活日常可单发文字、单发照片或同时发布，每条可添加最多 9 张照片。简历可上传 PDF。
 
 在线编辑器与公开站同在 GitHub Pages。编辑器通过 GitHub API 把内容和文件写入网站仓库，GitHub Pages 构建完成后，公开站就会显示更新。日常编辑不占用 Codespaces 额度。
 

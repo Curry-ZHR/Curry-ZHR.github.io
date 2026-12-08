@@ -3,10 +3,6 @@ import { githubRepository } from "../../admin/repository.mjs";
 
 const DATA = "_data/homepage";
 
-function dateText(value) {
-  return value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? "");
-}
-
 function emphasis(value) {
   return String(value ?? "").replace(/<span class=['"]hl-red['"]>([^<]+)<\/span>/g, "**$1**");
 }
@@ -21,13 +17,13 @@ export function repository(env, fetcher = fetch) {
   const repo = githubRepository(env, fetcher);
 
   async function legacy(revision) {
-    const names = ["about", "internships", "educations", "awards", "publications", "news", "projects"];
+    const names = ["about", "internships", "educations", "awards", "publications", "projects"];
     const [config, ...content] = await Promise.all([
       repo.file("_config.yml", revision),
       ...names.map((name) => repo.file(`${DATA}/${name}.yml`, revision, name === "projects"))
     ]);
     const configData = yaml(config, { schema: JSON_SCHEMA });
-    const [about, experience, education, awards, publications, news, projects] = content.map((source) =>
+    const [about, experience, education, awards, publications, projects] = content.map((source) =>
       source === null ? [] : yaml(source, { schema: JSON_SCHEMA }) ?? []);
     return {
       version: 1,
@@ -44,10 +40,6 @@ export function repository(env, fetcher = fetch) {
       education: education.map((item) => typeof item === "string" ? { text: item } : item).reverse(),
       awards: awards.map((item) => ({ text: item })),
       publications,
-      updates: news.map((item) => ({
-        title: item.title || item.text, summary: item.title ? item.text : "", date: dateText(item.date),
-        links: item.links, image: item.image, imageAlt: item.imageAlt
-      })),
       projects,
       life: [],
       notes: []

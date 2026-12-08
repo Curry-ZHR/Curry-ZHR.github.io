@@ -138,7 +138,8 @@ test("private login, legacy content, media, Notion and one Git ref publication",
 
   const marker = "upload:" + randomUUID();
   content.life.push({ title: "A weekend walk", date: "2026-11-29", image: marker, imageAlt: "Mountain path" });
-  content.notes.push({ notionUrl: "https://example.notion.site/Notebook-" + notionId, autoSync: true });
+  const copiedNotionUrl = `https://app.notion.com/p/Notebook-${notionId}?source=copy_link`;
+  content.notes.push({ notionUrl: copiedNotionUrl, autoSync: true });
   function form(data, file = png) {
     const payload = new FormData();
     payload.set("site", JSON.stringify(data));
@@ -160,6 +161,7 @@ test("private login, legacy content, media, Notion and one Git ref publication",
   assert.match(output.content.life[0].photos[0].image, /^\/images\/uploads\/[a-f0-9]{32}\.png$/);
   assert.equal(output.content.life[0].photos[0].imageAlt, "Mountain path");
   assert.equal(output.content.notes[0].notionId, notionId);
+  assert.equal(output.content.notes[0].notionUrl, copiedNotionUrl);
   assert.deepEqual(source.writes.map(({ route }) => route),
     ["/git/blobs", "/git/trees", "/git/commits", "/git/refs/heads/master"]);
   assert.equal(source.writes[1].body.tree.length, 2);

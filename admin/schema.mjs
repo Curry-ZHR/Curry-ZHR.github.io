@@ -41,7 +41,8 @@ export function notionPageId(value) {
     return input.replaceAll("-", "").toLowerCase();
   }
   const url = new URL(https(input, "Notion 页面"));
-  if (url.hostname !== "notion.so" && !url.hostname.endsWith(".notion.so") &&
+  if (url.hostname !== "app.notion.com" &&
+      url.hostname !== "notion.so" && !url.hostname.endsWith(".notion.so") &&
       !url.hostname.endsWith(".notion.site") && url.hostname !== "notion.site") {
     invalid("Notion 页面");
   }
@@ -169,9 +170,6 @@ export function normalizeSite(value, replacements = new Map()) {
     })),
     projects: rows("projects", "项目", (item, field) => ({
       ...card(item, field), status: text(item.status, field, 100)
-    })),
-    updates: rows("updates", "动态", (item, field) => ({
-      ...card(item, field), date: date(item.date, field, true), category: text(item.category, field, 80)
     })),
     life: rows("life", "生活日常", (item, field) => {
       const rawPhotos = item.photos ?? (item.image ? [{ image: item.image, imageAlt: item.imageAlt }] : []);

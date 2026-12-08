@@ -41,13 +41,6 @@ const sections = {
     fields: [["title", "标题"], ["status", "标签"], ["summary", "项目介绍", "long"],
       ["image", "配图", "image"], ["imageAlt", "图片描述"], ["links", "项目链接", "links"]]
   },
-  updates: {
-    label: "动态", description: "记录职业变动、工作项目和论文进展。",
-    fields: [["title", "标题"], ["category", "动态类型", [
-      ["", "请选择"], ["career", "职业变动"], ["project", "工作项目"], ["publication", "论文进展"]
-    ]], ["date", "日期", "text", "格式为 YYYY-MM-DD 或 YYYY-MM。"],
-      ["summary", "内容", "long"], ["image", "配图", "image"], ["imageAlt", "图片描述"], ["links", "链接", "links"]]
-  },
   life: {
     label: "生活日常", description: "分享一段文字或几张照片。"
   },
@@ -129,15 +122,10 @@ function showLogin(error = "") {
 }
 
 function inputField(record, [key, label, type = "text", help], onEdit = markDirty) {
-  let input;
-  if (Array.isArray(type)) {
-    input = element("select", {}, ...type.map(([value, text]) => element("option", { value, text })));
-  } else {
-    input = type === "long" || type === "lines" ? element("textarea")
-      : element("input", { type, spellcheck: type === "url" ? "false" : undefined });
-  }
+  const input = type === "long" || type === "lines" ? element("textarea")
+    : element("input", { type, spellcheck: type === "url" ? "false" : undefined });
   input.value = type === "lines" ? (record[key] ?? []).join("\n") : record[key] ?? "";
-  input.addEventListener(Array.isArray(type) ? "change" : "input", () => {
+  input.addEventListener("input", () => {
     record[key] = type === "lines" ? input.value.split("\n").map((line) => line.trim()).filter(Boolean) : input.value;
     onEdit();
   });
@@ -489,8 +477,7 @@ function renderActive(expanded) {
   const life = state.active === "life";
   const add = button(life ? "＋ 写一条日常" : "＋ 添加条目", () => {
     const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai" }).format();
-    data.push(state.active === "notes" ? { autoSync: githubMode }
-      : ["life", "updates"].includes(state.active) ? { date: today } : {});
+    data.push(state.active === "notes" ? { autoSync: githubMode } : life ? { date: today } : {});
     markDirty();
     renderActive(data.length - 1);
     editor.querySelector(life ? "details[open] textarea" : "details[open] input")?.focus();

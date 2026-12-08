@@ -11,11 +11,9 @@ author_profile: false
 {% if managed %}
   {% assign resume = profile.resume %}
   {% assign projects = managed.projects %}
-  {% assign updates = managed.updates %}
 {% else %}
   {% assign resume = '/files/harry-zhang-resume.pdf?v=20261028' %}
   {% assign projects = site.data.homepage.projects %}
-  {% assign updates = site.data.homepage.news %}
 {% endif %}
 {% assign resume_prefix = resume | slice: 0, 1 %}
 {% if resume_prefix == '/' %}{% assign resume = resume | relative_url %}{% endif %}
@@ -49,7 +47,6 @@ author_profile: false
     <div class="section-links">
       <a href="#about">About</a>
       {% if resume and resume != "" %}<a href="#cv">CV</a>{% endif %}
-      {% if updates.size > 0 %}<a href="#news">Updates</a>{% endif %}
       <a href="#publications">Research</a>
       {% if projects.size > 0 %}<a href="#projects">Projects</a>{% endif %}
       {% if managed.life.size > 0 %}<a href="#life">Life</a>{% endif %}
@@ -62,12 +59,6 @@ author_profile: false
   <section class="content-section" id="about" aria-labelledby="about-title">
     {% include home/about.html %}
   </section>
-  {% if updates.size > 0 %}
-  <section class="content-section" id="news" aria-labelledby="updates-title">
-    <h2 class="content-title" id="updates-title">Updates</h2>
-    {% include home/updates.html entries=updates %}
-  </section>
-  {% endif %}
   <section class="content-section" id="publications" aria-labelledby="work-title">
     {% include home/work.html %}
   </section>

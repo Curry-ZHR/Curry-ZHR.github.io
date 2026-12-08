@@ -60,11 +60,11 @@
 {% if awards.size > 0 %}
 <section class="detail-section" id="awards" aria-labelledby="awards-title">
   <h3 id="awards-title">Awards</h3>
-  <ul class="record-list">
+  <ul class="award-grid" role="list">
     {% for item in awards %}
-    <li>
+    <li class="award-card">
       {% assign award_text = item.text | default: item %}
-      {% include home/inline-text.html text=award_text %}
+      <p class="entry-copy">{% include home/inline-text.html text=award_text %}</p>
       {% include home/card-media.html image=item.image alt=item.imageAlt %}
     </li>
     {% endfor %}

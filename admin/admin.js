@@ -27,8 +27,8 @@ const sections = {
       ["image", "配图", "image"], ["imageAlt", "图片描述"]]
   },
   awards: {
-    label: "奖项", description: "维护竞赛和荣誉。",
-    fields: [["text", "奖项描述", "long", "支持 **粗体**。"], ["image", "配图", "image"], ["imageAlt", "图片描述"]]
+    label: "奖项", description: "添加获奖文字和奖状。奖状会显示在同一张卡片的文字下方。",
+    fields: [["text", "奖项描述", "long", "支持 **粗体**。"], ["image", "奖状图片（可选）", "image"], ["imageAlt", "奖状图片描述"]]
   },
   publications: {
     label: "论文", description: "维护论文、作者、发表信息和链接。",

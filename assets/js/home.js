@@ -5,6 +5,24 @@
   var target = aliases[window.location.hash.slice(1)];
   if (target) window.location.replace("#" + target);
 
+  const photoViewer = document.getElementById("life-photo-viewer");
+  if (photoViewer) {
+    const preview = new Image();
+    const closeButton = photoViewer.querySelector(".life-photo-close");
+    photoViewer.append(preview);
+
+    document.getElementById("life").addEventListener("click", (event) => {
+      const thumbnail = event.target.closest(".life-photo-grid button")?.querySelector("img");
+      if (!thumbnail) return;
+      preview.alt = thumbnail.alt;
+      preview.src = thumbnail.currentSrc || thumbnail.src;
+      photoViewer.showModal();
+    });
+    photoViewer.addEventListener("click", (event) => {
+      if (event.target === photoViewer || event.target === closeButton) photoViewer.close();
+    });
+  }
+
   const navigation = document.querySelector(".section-navigation");
   if (!navigation) return;
 

@@ -1,6 +1,6 @@
 {% assign photo_url = include.image %}
 {% assign first_character = photo_url | slice: 0, 1 %}
 {% if first_character == "/" %}{% assign photo_url = photo_url | relative_url %}{% endif %}
-<a href="{{ photo_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Open photo {{ include.number }}{% if include.alt and include.alt != '' %}: {{ include.alt | escape }}{% endif %}">
+<button type="button" aria-haspopup="dialog" aria-controls="life-photo-viewer" aria-label="Enlarge photo {{ include.number }}{% if include.alt and include.alt != '' %}: {{ include.alt | escape }}{% endif %}">
   <img src="{{ photo_url | escape }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
-</a>
+</button>

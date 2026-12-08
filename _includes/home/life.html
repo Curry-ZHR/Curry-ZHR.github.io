@@ -1,5 +1,5 @@
 {% assign entries = include.entries | sort: 'date' | reverse %}
-<div class="life-feed">
+<div class="life-feed" role="region" aria-label="Life posts" tabindex="0">
   {% for entry in entries %}
   <article class="life-post">
     <header class="life-post-header">

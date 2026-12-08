@@ -236,9 +236,127 @@
       "date": "",
       "notionUrl": "https://app.notion.com/p/PEAR-Training-Reasoning-Models-in-Simulation-to-Natively-Use-Real-Robots-4307e8b825fc80d5bc4dd1389e117ab9?source=copy_link",
       "notionId": "4307e8b825fc80d5bc4dd1389e117ab9",
-      "notionTitle": "",
+      "notionTitle": "PEAR-Training Reasoning Models in Simulation to Natively Use Real Robots",
       "autoSync": true,
-      "blocks": []
+      "blocks": [
+        {
+          "type": "paragraph",
+          "depth": 0,
+          "checked": false,
+          "url": "",
+          "alt": "",
+          "runs": [
+            {
+              "text": "Training Reasoning Models in Simulation to Natively Use Real Robots",
+              "url": "https://arxiv.org/html/2611.18562v1",
+              "bold": false,
+              "italic": false,
+              "code": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "depth": 0,
+          "checked": false,
+          "url": "",
+          "alt": "",
+          "runs": [
+            {
+              "text": "Robot-Use-Agent",
+              "url": "",
+              "bold": false,
+              "italic": false,
+              "code": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "depth": 0,
+          "checked": false,
+          "url": "",
+          "alt": "",
+          "runs": [
+            {
+              "text": "RuA 与传统的VLA研究路线有着明显区别： 不是让机器人通过模仿学习来获得操作能力，而是让一个已经具备通用推理能力的大模型，通过纯仿真强化学习直接学会怎么使用机器人。",
+              "url": "",
+              "bold": false,
+              "italic": false,
+              "code": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "depth": 0,
+          "checked": false,
+          "url": "",
+          "alt": "",
+          "runs": [
+            {
+              "text": "论文两个核心观念",
+              "url": "",
+              "bold": true,
+              "italic": false,
+              "code": false
+            }
+          ]
+        },
+        {
+          "type": "bulleted_list_item",
+          "depth": 0,
+          "checked": false,
+          "url": "",
+          "alt": "",
+          "runs": [
+            {
+              "text": "PEAR(Post-training Engine for Agentic Robotics): 面向机器人智能体的",
+              "url": "",
+              "bold": false,
+              "italic": false,
+              "code": false
+            },
+            {
+              "text": "后训练基础设施",
+              "url": "",
+              "bold": true,
+              "italic": false,
+              "code": false
+            }
+          ]
+        },
+        {
+          "type": "bulleted_list_item",
+          "depth": 0,
+          "checked": false,
+          "url": "",
+          "alt": "",
+          "runs": [
+            {
+              "text": "RURL(Robot-use Reinforcement Learning): 通过机器人与环境交互进行",
+              "url": "",
+              "bold": false,
+              "italic": false,
+              "code": false
+            },
+            {
+              "text": "强化学习",
+              "url": "",
+              "bold": true,
+              "italic": false,
+              "code": false
+            },
+            {
+              "text": "的训练范式",
+              "url": "",
+              "bold": false,
+              "italic": false,
+              "code": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }

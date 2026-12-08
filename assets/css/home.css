@@ -125,7 +125,11 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
 .entry-copy { white-space: pre-line; overflow-wrap: anywhere; }
 .entry-image { display: block; width: auto; max-width: 100%; max-height: 440px; margin: 11px 0 14px; border-radius: 7px; }
 .award-card .entry-image { max-height: 360px; margin: 14px auto 0; object-fit: contain; }
-.life-feed { border: 1px solid #dbe5ed; border-radius: 10px; background: #f8fafb; }
+.life-feed {
+  max-block-size: min(28rem, 65svh); overflow-y: auto; scrollbar-gutter: stable;
+  border: 1px solid #dbe5ed; border-radius: 10px; background: #f8fafb;
+}
+.life-feed:focus-visible { outline: 2px solid #4c667a; outline-offset: 3px; }
 .life-post { padding: clamp(16px, 3vw, 26px); }
 .life-post + .life-post { border-top: 1px solid #dbe5ed; }
 .life-post-header { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
@@ -146,7 +150,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
 .life-photo-grid a { min-width: 0; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #e7eef3; }
 .life-photo-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .life-photo-grid.one-photo a { aspect-ratio: auto; }
-.life-photo-grid.one-photo img { max-height: 360px; object-fit: contain; }
+.life-photo-grid.one-photo img { max-height: 220px; object-fit: contain; }
 .note-shelf { display: grid; gap: 10px; }
 .note-card { border: 1px solid #dbe5ed; border-radius: 9px; background: #f8fafb; }
 .note-card summary { display: flex; align-items: center; gap: 10px; padding: 13px 17px; cursor: pointer; list-style: none; }

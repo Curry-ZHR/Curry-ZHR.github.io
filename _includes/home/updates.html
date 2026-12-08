@@ -1,0 +1,24 @@
+{% assign entries = include.entries | sort: 'date' | reverse %}
+<ol class="updates-list">
+  {% for entry in entries %}
+  {% assign category = "" %}
+  {% case entry.category %}
+    {% when "career" %}{% assign category = "Career" %}
+    {% when "project" %}{% assign category = "Project" %}
+    {% when "publication" %}{% assign category = "Publication" %}
+  {% endcase %}
+  <li class="update-row">
+    <div class="update-meta">
+      {% if entry.date and entry.date != "" %}<time datetime="{{ entry.date | escape }}">{{ entry.date | escape }}</time>{% endif %}
+      {% if category != "" %}<span>{{ category }}</span>{% endif %}
+    </div>
+    <div class="update-body">
+      {% if entry.title and entry.title != "" %}<h3>{{ entry.title | escape }}</h3>{% endif %}
+      {% assign summary = entry.summary | default: entry.text %}
+      {% if summary and summary != "" %}<p class="entry-copy">{{ summary | escape }}</p>{% endif %}
+      {% include home/card-media.html image=entry.image alt=entry.imageAlt %}
+      {% include home/card-links.html links=entry.links %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>

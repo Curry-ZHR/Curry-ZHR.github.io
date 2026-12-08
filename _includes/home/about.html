@@ -41,25 +41,25 @@
   </ul>
 </section>
 {% endif %}
-{% if education.size > 0 or awards.size > 0 %}
-<div class="about-details">
 {% if education.size > 0 %}
-<section class="detail-section" id="educations">
-  <h3>Education</h3>
-  <ul class="record-list">
+<section class="detail-section" id="educations" aria-labelledby="education-title">
+  <h3 id="education-title">Education</h3>
+  <ul class="education-list">
     {% for item in education %}
     <li>
+      {% if item.image and item.image != "" %}
+      <div class="education-logo">{% include home/card-media.html image=item.image alt=item.imageAlt %}</div>
+      {% endif %}
       {% assign education_text = item.text | default: item %}
-      {% include home/inline-text.html text=education_text %}
-      {% include home/card-media.html image=item.image alt=item.imageAlt %}
+      <div>{% include home/inline-text.html text=education_text %}</div>
     </li>
     {% endfor %}
   </ul>
 </section>
 {% endif %}
 {% if awards.size > 0 %}
-<section class="detail-section" id="awards">
-  <h3>Awards</h3>
+<section class="detail-section" id="awards" aria-labelledby="awards-title">
+  <h3 id="awards-title">Awards</h3>
   <ul class="record-list">
     {% for item in awards %}
     <li>
@@ -70,8 +70,6 @@
     {% endfor %}
   </ul>
 </section>
-{% endif %}
-</div>
 {% endif %}
 {% if resume and resume != "" %}
 <section class="detail-section cv-section" id="cv" aria-labelledby="cv-title">

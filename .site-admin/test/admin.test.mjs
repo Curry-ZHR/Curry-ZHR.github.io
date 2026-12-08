@@ -7,6 +7,8 @@ import { createApp } from "../src/index.mjs";
 import { passwordVerifier } from "../src/auth.mjs";
 import { createAdminServer } from "../src/server.mjs";
 import { syncSelectedNotes } from "../src/sync.mjs";
+import { normalizeSite } from "../../admin/schema.mjs";
+import { preparePublication } from "../../admin/publish.mjs";
 
 const oldRevision = "a".repeat(40);
 const newRevision = "b".repeat(40);
@@ -136,7 +138,7 @@ test("private login, legacy content, media, Notion and one Git ref publication",
 
   const marker = "upload:" + randomUUID();
   content.life.push({ title: "A weekend walk", date: "2026-11-29", image: marker, imageAlt: "Mountain path" });
-  content.notes.push({ title: imported.title, date: imported.date, notionId, blocks: imported.blocks, autoSync: true });
+  content.notes.push({ notionUrl: "https://example.notion.site/Notebook-" + notionId, autoSync: true });
   function form(data, file = png) {
     const payload = new FormData();
     payload.set("site", JSON.stringify(data));
@@ -155,7 +157,9 @@ test("private login, legacy content, media, Notion and one Git ref publication",
   assert.equal(published.status, 200);
   const output = await published.json();
   assert.equal(output.published, true);
-  assert.match(output.content.life[0].image, /^\/images\/uploads\/[a-f0-9]{32}\.png$/);
+  assert.match(output.content.life[0].photos[0].image, /^\/images\/uploads\/[a-f0-9]{32}\.png$/);
+  assert.equal(output.content.life[0].photos[0].imageAlt, "Mountain path");
+  assert.equal(output.content.notes[0].notionId, notionId);
   assert.deepEqual(source.writes.map(({ route }) => route),
     ["/git/blobs", "/git/trees", "/git/commits", "/git/refs/heads/master"]);
   assert.equal(source.writes[1].body.tree.length, 2);
@@ -168,10 +172,35 @@ test("private login, legacy content, media, Notion and one Git ref publication",
   const synced = await syncSelectedNotes(settings, source.fetcher);
   assert.equal(synced.synced, 1);
   assert.equal(source.published().notes[0].blocks[0].runs[0].text, "Updated source text");
+  assert.equal(source.published().notes[0].notionTitle, "Notebook");
+  assert.equal(source.published().notes[0].date, "2026-11-17");
   assert.equal(source.published().life[0].title, "A weekend walk");
 
   const logout = await post("logout", {}, cookie);
   assert.match(logout.headers.get("set-cookie"), /Max-Age=0/);
+});
+
+test("a life post with nine photos can be published without a headline", async () => {
+  const form = new FormData();
+  form.set("revision", oldRevision);
+  const photos = Array.from({ length: 9 }, (_value, index) => {
+    const marker = "upload:" + randomUUID();
+    form.set(marker, new Blob([png, Uint8Array.of(index)], { type: "image/png" }), `walk-${index}.png`);
+    return { image: marker };
+  });
+  const content = {
+    version: 2, profile: { name: "Harry", headline: "Robotics" }, contact: {},
+    life: [{ date: "2026-12-08", photos }, { date: "2026-12-07", summary: "Text-only post." }]
+  };
+  form.set("site", JSON.stringify(content));
+  const data = await preparePublication(form);
+  assert.equal(data.content.life[0].title, "");
+  assert.equal(data.content.life[0].photos.length, 9);
+  assert.equal(data.content.life[1].summary, "Text-only post.");
+  assert.equal(data.attachments.length, 9);
+  const pasted = data.content.life[0];
+  pasted.photos.push({ image: "/images/photo.png" });
+  assert.throws(() => normalizeSite(data.content), { status: 400 });
 });
 
 test("Codespaces interactions set secure host-only cookies", async () => {

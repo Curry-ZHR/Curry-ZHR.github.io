@@ -14,7 +14,11 @@ export async function syncSelectedNotes(env, fetcher = fetch) {
   for (const note of selected) {
     try {
       const latest = await notion.read(note.notionId);
-      if (JSON.stringify(note.blocks) === JSON.stringify(latest.blocks)) continue;
+      const date = note.date || latest.date;
+      if (note.notionTitle === latest.title && note.date === date &&
+          JSON.stringify(note.blocks) === JSON.stringify(latest.blocks)) continue;
+      note.notionTitle = latest.title;
+      note.date = date;
       note.blocks = latest.blocks;
       synced += 1;
     } catch (error) {

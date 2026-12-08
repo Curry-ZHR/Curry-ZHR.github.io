@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "profile": {
     "name": "Harry Zhang",
     "chineseName": "张华锐",
@@ -146,6 +146,69 @@
       "image": "",
       "imageAlt": "",
       "status": "ICRA × WBCD 2026"
+    },
+    {
+      "title": "RevertVLA",
+      "summary": "Pre-grasp verification and executed-action rollback for vision-language-action policies.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Curry-ZHR/RevertVLA"
+        }
+      ],
+      "image": "",
+      "imageAlt": "",
+      "status": "Vision-language-action"
+    },
+    {
+      "title": "Robot Station RBM",
+      "summary": "A browser-based workstation for Unitree G1 with device monitoring, teleoperation data collection, replay and dataset conversion.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Curry-ZHR/Robot_Station_RBM"
+        }
+      ],
+      "image": "",
+      "imageAlt": "",
+      "status": "Robot Workstation"
+    },
+    {
+      "title": "AirSpeed",
+      "summary": "Contributed to multimodal robot data collection and training-format adaptation at AIRS.",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/airs-cuhk/airspeed"
+        }
+      ],
+      "image": "",
+      "imageAlt": "",
+      "status": "Data Collection"
+    },
+    {
+      "title": "Dual-Robot Home Service System",
+      "summary": "",
+      "links": [],
+      "image": "",
+      "imageAlt": "",
+      "status": ""
+    },
+    {
+      "title": "Motion-Aware Latent Action Generation (MoLA)",
+      "summary": "",
+      "links": [],
+      "image": "",
+      "imageAlt": "",
+      "status": ""
+    },
+    {
+      "title": "SLAM and UWB Companion Robot",
+      "summary": "",
+      "links": [],
+      "image": "",
+      "imageAlt": "",
+      "status": ""
     }
   ],
   "updates": [],

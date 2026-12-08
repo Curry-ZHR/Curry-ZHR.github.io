@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: blob:; connect-src 'self' https://api.github.com">
   <title>Harry Zhang · 网站管理</title>
-  <link rel="stylesheet" href="./admin.css">
-  <script type="module" src="./admin.js"></script>
+  <link rel="stylesheet" href="./admin.css?v=accounts-life-1">
+  <script type="module" src="./admin.js?v=accounts-life-1"></script>
 </head>
 <body>
   <main class="login-screen" id="login-screen" hidden>
@@ -17,16 +17,18 @@
       <h1 id="login-title">网站管理</h1>
       <form id="login-form" method="post">
         <div id="local-credentials" class="credential-fields">
-          <label>用户名<input name="username" autocomplete="username" required></label>
-          <label>口令<input name="password" type="password" autocomplete="current-password" required></label>
+          <label>用户名<input name="username" autocomplete="username" maxlength="64" required></label>
+          <label>密码<input name="password" type="password" autocomplete="current-password" maxlength="512" required></label>
+          <p id="password-login-help" class="field-help" hidden>第一次在这个浏览器使用时，先用令牌登录，再设置密码登录。</p>
         </div>
         <div id="github-credentials" class="credential-fields" hidden>
-          <label>GitHub 发布令牌<input name="githubToken" type="password" autocomplete="off" spellcheck="false" disabled required></label>
-          <p class="field-help">首次使用请<a href="https://github.com/settings/personal-access-tokens/new?name=Harry%20Site%20Admin&amp;target_name=Curry-ZHR&amp;contents=write" target="_blank" rel="noopener noreferrer">创建 GitHub 令牌</a>，只选择个人站仓库，授予 <strong>Contents: Read and write</strong>。令牌只保留在本次打开的页面里。</p>
+          <label>GitHub 发布令牌<input name="githubToken" type="password" autocomplete="off" spellcheck="false" maxlength="512" disabled required></label>
+          <p class="field-help">首次使用请<a href="https://github.com/settings/personal-access-tokens/new?name=Harry%20Site%20Admin&amp;target_name=Curry-ZHR&amp;contents=write" target="_blank" rel="noopener noreferrer">创建 GitHub 令牌</a>，只选择个人站仓库，授予 <strong>Contents: Read and write</strong>。</p>
         </div>
         <button class="primary" type="submit">登录</button>
         <p id="login-status" class="status" role="status"></p>
       </form>
+      <button id="login-method" class="quiet login-method" type="button" hidden>选择其他登录方式</button>
     </section>
   </main>
   <div id="boot-status" class="boot" role="status">正在连接后台…</div>
@@ -35,6 +37,7 @@
       <div class="brand"><span class="wordmark">Harry Zhang</span><span class="brand-subtitle">网站管理</span></div>
       <div class="head-actions">
         <a id="site-link" rel="noopener noreferrer" target="_blank">查看公开站 ↗</a>
+        <button class="quiet" id="bind-account" type="button" hidden>设置密码登录</button>
         <button class="quiet" id="logout" type="button">退出登录</button>
       </div>
     </header>
@@ -55,6 +58,20 @@
       <button class="primary" type="button" id="publish">发布到网站</button>
     </div>
   </div>
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <form id="account-form" class="account-form" method="post">
+      <h2 id="account-title">设置密码登录</h2>
+      <p class="field-help">当前令牌会加密保存在这个浏览器。以后输入用户名和密码即可登录。</p>
+      <label>用户名<input name="username" value="Harry947" autocomplete="username" maxlength="64" required></label>
+      <label>新密码<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="512" required></label>
+      <label>确认密码<input name="confirmation" type="password" autocomplete="new-password" maxlength="512" required></label>
+      <p id="account-status" class="status" role="status"></p>
+      <div class="dialog-actions">
+        <button id="cancel-account" type="button">取消</button>
+        <button class="primary" type="submit">绑定当前令牌</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="confirm-publish">
     <form method="dialog">
       <h2>发布到公开网站？</h2>

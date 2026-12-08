@@ -1,0 +1,20 @@
+{% assign entries = include.entries | sort: 'date' | reverse %}
+<div class="note-shelf">
+  {% for entry in entries %}
+  <details class="note-card">
+    <summary>
+      <span>{{ entry.title | default: entry.notionTitle | default: "Notion note" | escape }}</span>
+      {% if entry.date and entry.date != "" %}<time datetime="{{ entry.date | escape }}">{{ entry.date | escape }}</time>{% endif %}
+    </summary>
+    <div class="note-card-body">
+      {% include home/card-media.html image=entry.image alt=entry.imageAlt %}
+      {% if entry.summary and entry.summary != "" %}<p class="entry-copy">{{ entry.summary | escape }}</p>{% endif %}
+      {% if entry.blocks.size > 0 %}{% include home/note.html blocks=entry.blocks %}{% endif %}
+      {% include home/card-links.html links=entry.links %}
+      {% if entry.notionUrl and entry.notionUrl != "" %}
+      <p class="note-source"><a href="{{ entry.notionUrl | escape }}" target="_blank" rel="noopener noreferrer">Open in Notion ↗</a></p>
+      {% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</div>

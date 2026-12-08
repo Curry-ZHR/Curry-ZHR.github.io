@@ -1,8 +1,7 @@
 import { AdminError, normalizeSite } from "./schema.mjs";
+import { UPLOAD_FILE_LIMIT, UPLOAD_FILE_MB, UPLOAD_FILE_BYTES, UPLOAD_TOTAL_BYTES } from "./limits.mjs";
 
-const MiB = 1024 * 1024;
-const MAX_REQUEST = 17 * MiB;
-const MAX_FILES = 8;
+const MAX_REQUEST = UPLOAD_TOTAL_BYTES + 2 * 1024 * 1024;
 const MARKER = /^upload:[0-9a-f-]{36}$/;
 
 async function boundedForm(request) {
@@ -45,7 +44,7 @@ export async function preparePublication(form) {
     throw new AdminError(400, "缺少有效的发布内容或分支版本。");
   }
   const files = Array.from(form.entries()).filter(([key]) => key !== "site" && key !== "revision");
-  if (files.length > MAX_FILES) throw new AdminError(413, "每次最多上传 8 个文件。");
+  if (files.length > UPLOAD_FILE_LIMIT) throw new AdminError(413, `每次最多上传 ${UPLOAD_FILE_LIMIT} 个文件。`);
   const uploads = new Map();
   const attachments = new Map();
   let total = 0;
@@ -54,8 +53,8 @@ export async function preparePublication(form) {
       throw new AdminError(400, "提交的文件与上传字段不匹配。");
     }
     total += file.size;
-    if (file.size > 6 * MiB || total > 15 * MiB) {
-      throw new AdminError(413, "单个文件最多 6 MB，一次最多 15 MB。");
+    if (file.size > UPLOAD_FILE_BYTES || total > UPLOAD_TOTAL_BYTES) {
+      throw new AdminError(413, `单个文件最多 ${UPLOAD_FILE_MB} MB。`);
     }
     const bytes = new Uint8Array(await file.arrayBuffer());
     const extension = format(bytes);

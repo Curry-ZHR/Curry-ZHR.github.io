@@ -6,7 +6,8 @@ import { pipeline } from "node:stream/promises";
 const assets = new Map([
   ["/", ["_includes/admin.html", "text/html; charset=utf-8"]],
   ["/admin.css", ["admin/admin.css", "text/css; charset=utf-8"]],
-  ["/admin.js", ["admin/admin.js", "text/javascript; charset=utf-8"]]
+  ["/admin.js", ["admin/admin.js", "text/javascript; charset=utf-8"]],
+  ["/limits.mjs", ["admin/limits.mjs", "text/javascript; charset=utf-8"]]
 ]);
 
 async function staticAsset(request) {

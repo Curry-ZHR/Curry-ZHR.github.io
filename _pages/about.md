@@ -11,9 +11,11 @@ author_profile: false
 {% if managed %}
   {% assign resume = profile.resume %}
   {% assign projects = managed.projects %}
+  {% assign updates = managed.updates %}
 {% else %}
   {% assign resume = '/files/harry-zhang-resume.pdf?v=20261028' %}
   {% assign projects = site.data.homepage.projects %}
+  {% assign updates = site.data.homepage.news %}
 {% endif %}
 {% assign resume_prefix = resume | slice: 0, 1 %}
 {% if resume_prefix == '/' %}{% assign resume = resume | relative_url %}{% endif %}
@@ -47,6 +49,7 @@ author_profile: false
     <div class="section-links">
       <a href="#about">About</a>
       {% if resume and resume != "" %}<a href="#cv">CV</a>{% endif %}
+      {% if updates.size > 0 %}<a href="#news">Updates</a>{% endif %}
       <a href="#publications">Research</a>
       {% if projects.size > 0 %}<a href="#projects">Projects</a>{% endif %}
       {% if managed.life.size > 0 %}<a href="#life">Life</a>{% endif %}
@@ -59,19 +62,31 @@ author_profile: false
   <section class="content-section" id="about" aria-labelledby="about-title">
     {% include home/about.html %}
   </section>
+  {% if updates.size > 0 %}
+  <section class="content-section" id="news" aria-labelledby="updates-title">
+    <h2 class="content-title" id="updates-title">Updates</h2>
+    {% include home/updates.html entries=updates %}
+  </section>
+  {% endif %}
   <section class="content-section" id="publications" aria-labelledby="work-title">
     {% include home/work.html %}
   </section>
+  {% if projects.size > 0 %}
+  <section class="content-section" id="projects" aria-labelledby="projects-title">
+    <h2 class="content-title" id="projects-title">Selected Projects</h2>
+    {% include home/projects.html entries=projects %}
+  </section>
+  {% endif %}
   {% if managed.life.size > 0 %}
   <section class="content-section" id="life" aria-labelledby="life-title">
     <h2 class="content-title" id="life-title">Life <span lang="zh">生活日常</span></h2>
-    {% include home/journal.html entries=managed.life empty="Life updates and photos will appear here." %}
+    {% include home/life.html entries=managed.life author=name %}
   </section>
   {% endif %}
   {% if managed.notes.size > 0 %}
   <section class="content-section" id="notes" aria-labelledby="notes-title">
     <h2 class="content-title" id="notes-title">Notes <span lang="zh">笔记</span></h2>
-    {% include home/journal.html entries=managed.notes empty="Public notes will appear here." %}
+    {% include home/notes.html entries=managed.notes %}
   </section>
   {% endif %}
   <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">

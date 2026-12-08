@@ -1,12 +1,8 @@
 {% if managed %}
   {% assign publications = managed.publications %}
-  {% assign projects = managed.projects %}
-  {% assign updates = managed.updates %}
   {% assign scholar = managed.contact.scholar %}
 {% else %}
   {% assign publications = site.data.homepage.publications %}
-  {% assign projects = site.data.homepage.projects %}
-  {% assign updates = site.data.homepage.news %}
   {% assign scholar = site.author.googlescholar %}
 {% endif %}
 <div class="section-heading">
@@ -29,32 +25,4 @@
 </div>
 {% else %}
 <p class="muted">Selected publications will appear here.</p>
-{% endif %}
-
-{% if projects.size > 0 %}
-<section class="detail-section" id="projects" aria-labelledby="projects-title">
-  <h3 id="projects-title">Selected Projects</h3>
-  <div class="work-cards project-grid">
-    {% for project in projects %}
-    <article class="work-card">
-      {% if project.status and project.status != "" %}<span class="work-status">{{ project.status | escape }}</span>{% endif %}
-      <h4 class="entry-title">{{ project.title | escape }}</h4>
-      {% include home/card-media.html image=project.image alt=project.imageAlt %}
-      {% if project.summary and project.summary != "" %}<p class="entry-copy">{{ project.summary | escape }}</p>{% endif %}
-      {% include home/card-links.html links=project.links %}
-    </article>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
-
-{% if updates.size > 0 %}
-<section class="detail-section" id="news" aria-labelledby="updates-title">
-  <h3 id="updates-title">Updates</h3>
-  {% if managed %}
-    {% include home/journal.html entries=updates empty="Research and site updates will appear here." heading="h4" %}
-  {% else %}
-    <ul class="record-list">{% for item in updates %}<li><span class="muted">{{ item.date | escape }}</span> {{ item.text | escape }}</li>{% endfor %}</ul>
-  {% endif %}
-</section>
 {% endif %}

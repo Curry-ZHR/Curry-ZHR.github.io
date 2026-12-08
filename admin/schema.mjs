@@ -1,3 +1,5 @@
+import { LIFE_PHOTO_LIMIT } from "./limits.mjs";
+
 export class AdminError extends Error {
   constructor(status, message) {
     super(message);
@@ -117,7 +119,7 @@ export function noteBlocks(value) {
 
 export function normalizeSite(value, replacements = new Map()) {
   const site = object(value, "网站数据");
-  if (site.version !== 1) invalid("网站数据版本");
+  if (site.version !== 1 && site.version !== 2) invalid("网站数据版本");
   const profile = object(site.profile, "个人简介");
   const contact = object(site.contact, "联系方式");
   const email = text(contact.email, "邮箱", 254);
@@ -133,7 +135,7 @@ export function normalizeSite(value, replacements = new Map()) {
   });
 
   return {
-    version: 1,
+    version: 2,
     profile: {
       name: text(profile.name, "英文姓名", 80, true),
       chineseName: text(profile.chineseName, "中文姓名", 80),
@@ -169,21 +171,40 @@ export function normalizeSite(value, replacements = new Map()) {
       ...card(item, field), status: text(item.status, field, 100)
     })),
     updates: rows("updates", "动态", (item, field) => ({
-      ...card(item, field), date: date(item.date, field, true)
-    })),
-    life: rows("life", "生活日常", (item, field) => ({
       ...card(item, field), date: date(item.date, field, true), category: text(item.category, field, 80)
     })),
-    notes: rows("notes", "笔记", (item, field) => {
-      const id = text(item.notionId, field, 32);
-      if (id && !/^[a-f0-9]{32}$/.test(id)) invalid(field);
+    life: rows("life", "生活日常", (item, field) => {
+      const rawPhotos = item.photos ?? (item.image ? [{ image: item.image, imageAlt: item.imageAlt }] : []);
+      const photos = list(rawPhotos, `${field} · 最多 ${LIFE_PHOTO_LIMIT} 张照片`, LIFE_PHOTO_LIMIT, (photo, label) => {
+        const result = imageFields(object(photo, label), label, replacements);
+        if (!result.image) invalid(label);
+        return result;
+      });
+      const title = text(item.title, `${field} · 标题`, 300);
+      const summary = text(item.summary, `${field} · 正文`, 12000);
+      if (!title && !summary && !photos.length) throw new AdminError(400, `${field} · 请填写正文或添加照片。`);
       return {
-        ...card(item, field),
+        title, summary, photos, date: date(item.date, field, true),
+        category: text(item.category, field, 80), links: links(item.links, `${field} · 链接`)
+      };
+    }),
+    notes: rows("notes", "笔记", (item, field) => {
+      const previousId = text(item.notionId, field, 32);
+      if (previousId && !/^[a-f0-9]{32}$/.test(previousId)) invalid(field);
+      const notionUrl = https(item.notionUrl, `${field} · Notion 页面链接`);
+      const id = item.autoSync === true && notionUrl ? notionPageId(notionUrl) : previousId;
+      const title = text(item.title, `${field} · 标题`, 300);
+      if (!title && !notionUrl && !id) throw new AdminError(400, `${field} · 请添加 Notion 链接或填写标题。`);
+      const sameSource = id && id === previousId;
+      return {
+        title, summary: text(item.summary, `${field} · 简介`, 12000),
+        links: links(item.links, `${field} · 链接`), ...imageFields(item, field, replacements),
         date: date(item.date, field),
-        notionUrl: https(item.notionUrl, `${field} · 公开原文`),
+        notionUrl,
         notionId: id,
+        notionTitle: sameSource ? text(item.notionTitle, field, 300) : "",
         autoSync: Boolean(id && item.autoSync === true),
-        blocks: id ? noteBlocks(item.blocks) : []
+        blocks: sameSource ? noteBlocks(item.blocks) : []
       };
     })
   };

@@ -13,7 +13,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; min-width: 290px; }
 a { color: var(--green); text-underline-offset: 4px; }
-button, input, textarea { font: inherit; }
+button, input, textarea, select { font: inherit; }
 button {
   cursor: pointer; border: 1px solid var(--line); padding: 8px 13px; min-height: 40px;
   border-radius: 7px; background: var(--paper); color: inherit;
@@ -26,7 +26,7 @@ button.quiet { border-color: transparent; background: transparent; }
 button.danger { color: #8d3026; }
 :focus-visible { outline: 2px solid #527c65; outline-offset: 3px; }
 label { display: grid; gap: 7px; font-size: .91rem; font-weight: 650; min-width: 0; }
-input, textarea {
+input, textarea, select {
   width: 100%; padding: 10px 11px; border-radius: 6px; border: 1px solid #aab9af;
   background: var(--paper); color: #1c2822; font-weight: 400;
 }
@@ -45,6 +45,7 @@ p { line-height: 1.6; }
 .login-card form { display: grid; gap: 17px; margin-top: 24px; }
 .status, .field-help, #section-description { color: var(--muted); font-size: .88rem; font-weight: 400; }
 .credential-fields { display: grid; gap: 12px; }
+.login-method { display: block; margin: 8px 0 0 auto; color: var(--green); font-size: .88rem; }
 .status:empty { display: none; }
 [data-error="true"] { color: #922e24 !important; }
 .topbar, .publish-bar {
@@ -81,6 +82,34 @@ p { line-height: 1.6; }
 .add-button { justify-self: start; }
 .file-preview { max-height: 145px; max-width: min(240px, 100%); border-radius: 7px; object-fit: contain; object-position: left; }
 .file-help { overflow-wrap: anywhere; }
+.life-composer textarea { min-height: 116px; background: #fbfcfa; }
+.composer-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 380px); }
+.composer-photo, .composer-add {
+  aspect-ratio: 1; position: relative; min-width: 0; overflow: hidden; border-radius: 8px;
+  background: var(--green-soft);
+}
+.composer-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.composer-add {
+  align-content: center; justify-items: center; gap: 3px; border: 1px dashed #97aa9c;
+  color: var(--green); cursor: pointer; font-size: .75rem;
+}
+.composer-add:hover { background: #dfeade; }
+.composer-add:focus-within { outline: 2px solid #527c65; outline-offset: 2px; }
+.composer-add > span:first-of-type { font-size: 1.55rem; line-height: 1; }
+.composer-add input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.photo-remove, .photo-order button {
+  display: grid; place-items: center; background: #17231edb; border: 0; border-radius: 5px;
+  color: #fff; padding: 0; width: 28px; min-height: 28px; line-height: 1;
+}
+.photo-remove { position: absolute; inset: 5px 5px auto auto; font-size: 1.1rem; }
+.photo-order { position: absolute; display: flex; gap: 4px; inset: auto auto 5px 5px; }
+.photo-order button:disabled { visibility: hidden; }
+.photo-remove:hover:not(:disabled), .photo-order button:hover:not(:disabled) { background: #29483a; }
+.composer-details { border-top: 1px solid var(--line); padding-top: 10px; }
+.composer-details > summary { color: var(--muted); font-size: .87rem; }
+.composer-details[open] > summary { margin-bottom: 12px; }
+.composer-options { display: grid; gap: 12px; }
+.composer-options:empty { display: none; }
 .notion-panel { display: grid; gap: 12px; padding: 16px; border-radius: 7px; background: #f1f4f0; }
 .inline-search { display: flex; align-items: end; gap: 7px; }
 .inline-search label { flex: 1; }
@@ -103,6 +132,8 @@ dialog {
 }
 dialog::backdrop { background: #18281c66; }
 dialog p { margin: 12px 0 20px; color: var(--muted); }
+.account-form { display: grid; gap: 12px; }
+.account-form p { margin: 0; }
 .dialog-actions { justify-content: flex-end; }
 @media (max-width: 680px) {
   .layout { grid-template-columns: minmax(0, 1fr); margin-top: 14px; gap: 16px; }

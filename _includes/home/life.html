@@ -1,0 +1,32 @@
+{% assign entries = include.entries | sort: 'date' | reverse %}
+<div class="life-feed">
+  {% for entry in entries %}
+  <article class="life-post">
+    <header class="life-post-header">
+      <span class="life-monogram" aria-hidden="true">{{ include.author | slice: 0, 1 | upcase | escape }}</span>
+      <div>
+        <p class="life-author">{{ include.author | escape }}</p>
+        <div class="life-meta">
+          {% if entry.date and entry.date != "" %}<time datetime="{{ entry.date | escape }}">{{ entry.date | escape }}</time>{% endif %}
+          {% if entry.category and entry.category != "" %}<span>{{ entry.category | escape }}</span>{% endif %}
+        </div>
+      </div>
+    </header>
+    {% if entry.title and entry.title != "" %}<h3>{{ entry.title | escape }}</h3>{% endif %}
+    {% if entry.summary and entry.summary != "" %}<p class="entry-copy">{{ entry.summary | escape }}</p>{% endif %}
+    {% assign photos = entry.photos %}
+    {% if photos.size > 0 %}
+    <div class="life-photo-grid{% if photos.size == 1 %} one-photo{% elsif photos.size == 2 or photos.size == 4 %} two-columns{% endif %}">
+      {% for photo in photos %}
+      {% include home/life-photo.html image=photo.image alt=photo.imageAlt number=forloop.index %}
+      {% endfor %}
+    </div>
+    {% elsif entry.image and entry.image != "" %}
+    <div class="life-photo-grid one-photo">
+      {% include home/life-photo.html image=entry.image alt=entry.imageAlt number=1 %}
+    </div>
+    {% endif %}
+    {% include home/card-links.html links=entry.links %}
+  </article>
+  {% endfor %}
+</div>

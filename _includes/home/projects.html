@@ -1,0 +1,11 @@
+<div class="work-cards project-grid">
+  {% for project in include.entries %}
+  <article class="work-card">
+    {% if project.status and project.status != "" %}<span class="work-status">{{ project.status | escape }}</span>{% endif %}
+    <h3>{{ project.title | escape }}</h3>
+    {% include home/card-media.html image=project.image alt=project.imageAlt %}
+    {% if project.summary and project.summary != "" %}<p class="entry-copy">{{ project.summary | escape }}</p>{% endif %}
+    {% include home/card-links.html links=project.links %}
+  </article>
+  {% endfor %}
+</div>

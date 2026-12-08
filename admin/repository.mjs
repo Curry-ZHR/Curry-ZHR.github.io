@@ -64,8 +64,8 @@ export function githubRepository(env, fetcher = fetch) {
   }
 
   async function authorize(owner) {
-    const [user, metadata] = await Promise.all([request("/user", { account: true }), request("")]);
-    if (user.login?.toLowerCase() !== owner.toLowerCase() || metadata.permissions?.push !== true) {
+    const user = await request("/user", { account: true });
+    if (user.login?.toLowerCase() !== owner.toLowerCase() || (await request("")).permissions?.push !== true) {
       throw new AdminError(403, "请使用站点所有者的 GitHub 仓库写入令牌。");
     }
     return user.login;

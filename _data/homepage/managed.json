@@ -212,5 +212,19 @@
     }
   ],
   "life": [],
-  "notes": []
+  "notes": [
+    {
+      "title": "",
+      "summary": "",
+      "links": [],
+      "image": "",
+      "imageAlt": "",
+      "date": "",
+      "notionUrl": "https://app.notion.com/p/PEAR-Training-Reasoning-Models-in-Simulation-to-Natively-Use-Real-Robots-4307e8b825fc80d5bc4dd1389e117ab9?source=copy_link",
+      "notionId": "4307e8b825fc80d5bc4dd1389e117ab9",
+      "notionTitle": "",
+      "autoSync": true,
+      "blocks": []
+    }
+  ]
 }

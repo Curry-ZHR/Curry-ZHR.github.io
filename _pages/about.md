@@ -37,6 +37,8 @@ author_profile: false
       {% if resume and resume != "" %}
       <a class="hero-link hero-link-secondary" href="{{ resume | escape }}" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↗</span></a>
       {% endif %}
+      {% if managed.life.size > 0 %}<a class="hero-link hero-link-secondary" href="#life">Life</a>{% endif %}
+      {% if managed.notes.size > 0 %}<a class="hero-link hero-link-secondary" href="#notes">Notes</a>{% endif %}
     </nav>
   </div>
 </section>
@@ -70,13 +72,13 @@ author_profile: false
   {% endif %}
   {% if managed.life.size > 0 %}
   <section class="content-section" id="life" aria-labelledby="life-title">
-    <h2 class="content-title" id="life-title">Life <span lang="zh">生活日常</span></h2>
+    <h2 class="content-title" id="life-title">Life</h2>
     {% include home/life.html entries=managed.life author=name %}
   </section>
   {% endif %}
   {% if managed.notes.size > 0 %}
   <section class="content-section" id="notes" aria-labelledby="notes-title">
-    <h2 class="content-title" id="notes-title">Notes <span lang="zh">笔记</span></h2>
+    <h2 class="content-title" id="notes-title">Notes</h2>
     {% include home/notes.html entries=managed.notes %}
   </section>
   {% endif %}

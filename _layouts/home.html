@@ -26,12 +26,12 @@
     <link rel="preload" as="image" href="{{ hero_desktop | escape }}" media="(min-width: 701px) and (min-aspect-ratio: 1/1)">
     <link rel="preload" as="image" href="{{ hero_mobile | escape }}" media="(max-width: 700px), (max-aspect-ratio: 1/1)">
     {% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=journal-1">
-    <script defer src="{{ '/assets/js/home.js' | relative_url }}?v=work-cards-1"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=profile-20261208">
+    <script defer src="{{ '/assets/js/home.js' | relative_url }}?v=profile-20261208"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       {{ content }}
     </main>
   </body>

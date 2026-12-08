@@ -1,17 +1,14 @@
-<p class="panel-kicker">A little about me</p>
 {% assign profile = managed.profile %}
 {% if managed %}
   {% assign chinese_name = profile.chineseName %}
   {% assign experience = managed.experience %}
   {% assign education = managed.education %}
   {% assign awards = managed.awards %}
-  {% assign resume = profile.resume %}
 {% else %}
   {% assign chinese_name = '张华锐' %}
   {% assign experience = site.data.homepage.internships | reverse %}
   {% assign education = site.data.homepage.educations | reverse %}
   {% assign awards = site.data.homepage.awards %}
-  {% assign resume = '/files/harry-zhang-resume.pdf?v=20261028' %}
 {% endif %}
 <h2 class="content-title" id="about-title">{{ profile.name | default: site.name | escape }} {% if chinese_name != "" %}<span lang="zh">{{ chinese_name | escape }}</span>{% endif %}</h2>
 <div class="bio">
@@ -24,11 +21,17 @@
 {% if experience.size > 0 %}
 <section class="detail-section" id="experience">
   <h3>Experience</h3>
-  <ul class="record-list">
+  <ul class="experience-list">
     {% for item in experience %}
     <li>
       {% if item.role and item.role != "" %}
-      {{ item.role | escape }} at <strong>{{ item.organization | escape }}</strong>{% if item.period and item.period != "" %}. ({{ item.period | escape }}){% endif %}
+      <div class="experience-heading">
+        <div>
+          <strong>{{ item.organization | escape }}</strong>
+          <p class="experience-role">{{ item.role | escape }}</p>
+        </div>
+        {% if item.period and item.period != "" %}<span class="experience-period">{{ item.period | escape }}</span>{% endif %}
+      </div>
       {% if item.highlights.size > 0 %}<ul class="experience-highlights">{% for highlight in item.highlights %}<li>{{ highlight | escape }}</li>{% endfor %}</ul>{% endif %}
       {% elsif managed %}{% include home/inline-text.html text=item.text %}
       {% else %}{{ item }}{% endif %}
@@ -38,6 +41,8 @@
   </ul>
 </section>
 {% endif %}
+{% if education.size > 0 or awards.size > 0 %}
+<div class="about-details">
 {% if education.size > 0 %}
 <section class="detail-section" id="educations">
   <h3>Education</h3>
@@ -66,11 +71,11 @@
   </ul>
 </section>
 {% endif %}
+</div>
+{% endif %}
 {% if resume and resume != "" %}
-{% assign resume_prefix = resume | slice: 0, 1 %}
-{% if resume_prefix == '/' %}{% assign resume = resume | relative_url %}{% endif %}
-<section class="detail-section" id="cv" aria-labelledby="cv-title">
+<section class="detail-section cv-section" id="cv" aria-labelledby="cv-title">
   <h3 id="cv-title">CV</h3>
-  <a class="resume-link" href="{{ resume | escape }}" target="_blank" rel="noopener noreferrer">Download Resume ↓</a>
+  <a class="resume-link" href="{{ resume | escape }}" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↗</span></a>
 </section>
 {% endif %}

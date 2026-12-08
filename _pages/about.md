@@ -8,6 +8,15 @@ author_profile: false
 {% assign managed = site.data.homepage.managed %}
 {% assign profile = managed.profile %}
 {% assign name = profile.name | default: site.name %}
+{% if managed %}
+  {% assign resume = profile.resume %}
+  {% assign projects = managed.projects %}
+{% else %}
+  {% assign resume = '/files/harry-zhang-resume.pdf?v=20261028' %}
+  {% assign projects = site.data.homepage.projects %}
+{% endif %}
+{% assign resume_prefix = resume | slice: 0, 1 %}
+{% if resume_prefix == '/' %}{% assign resume = resume | relative_url %}{% endif %}
 {% assign hero_desktop = profile.heroDesktop | default: '/images/harry-evening-lab.webp' %}
 {% assign hero_mobile = profile.heroMobile | default: '/images/harry-evening-lab-mobile.webp' %}
 {% assign desktop_prefix = hero_desktop | slice: 0, 1 %}
@@ -23,13 +32,11 @@ author_profile: false
   <div class="scene-copy">
     <h1 id="home-title">{{ name | escape }}</h1>
     <p class="scene-subtitle">{{ profile.headline | default: 'Robotics & Embodied AI' | escape }}</p>
-    <nav class="scene-nav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      {% if managed == nil or profile.resume != "" %}<a href="#cv">CV</a>{% endif %}
-      <a href="#publications">Work</a>
-      <a href="#life">Life</a>
-      <a href="#notes">Notes</a>
-      <a href="#contact">Contact</a>
+    <nav class="scene-nav" aria-label="Featured links">
+      <a class="hero-link hero-link-primary" href="#publications">Explore research <span aria-hidden="true">↓</span></a>
+      {% if resume and resume != "" %}
+      <a class="hero-link hero-link-secondary" href="{{ resume | escape }}" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↗</span></a>
+      {% endif %}
     </nav>
   </div>
 </section>
@@ -39,10 +46,11 @@ author_profile: false
     <a class="wordmark" href="#top">{{ name | escape }}</a>
     <div class="section-links">
       <a href="#about">About</a>
-      {% if managed == nil or profile.resume != "" %}<a href="#cv">CV</a>{% endif %}
-      <a href="#publications">Work</a>
-      <a href="#life">Life</a>
-      <a href="#notes">Notes</a>
+      {% if resume and resume != "" %}<a href="#cv">CV</a>{% endif %}
+      <a href="#publications">Research</a>
+      {% if projects.size > 0 %}<a href="#projects">Projects</a>{% endif %}
+      {% if managed.life.size > 0 %}<a href="#life">Life</a>{% endif %}
+      {% if managed.notes.size > 0 %}<a href="#notes">Notes</a>{% endif %}
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -54,14 +62,18 @@ author_profile: false
   <section class="content-section" id="publications" aria-labelledby="work-title">
     {% include home/work.html %}
   </section>
+  {% if managed.life.size > 0 %}
   <section class="content-section" id="life" aria-labelledby="life-title">
     <h2 class="content-title" id="life-title">Life <span lang="zh">生活日常</span></h2>
     {% include home/journal.html entries=managed.life empty="Life updates and photos will appear here." %}
   </section>
+  {% endif %}
+  {% if managed.notes.size > 0 %}
   <section class="content-section" id="notes" aria-labelledby="notes-title">
     <h2 class="content-title" id="notes-title">Notes <span lang="zh">笔记</span></h2>
     {% include home/journal.html entries=managed.notes empty="Public notes will appear here." %}
   </section>
+  {% endif %}
   <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
     {% include home/contact.html %}
   </section>

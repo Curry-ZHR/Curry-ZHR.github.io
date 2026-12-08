@@ -211,7 +211,21 @@
       "status": ""
     }
   ],
-  "life": [],
+  "life": [
+    {
+      "title": "",
+      "summary": "测试",
+      "photos": [
+        {
+          "image": "/images/uploads/9815ebdf3d2e94f3186ebf34232c3400.jpg",
+          "imageAlt": ""
+        }
+      ],
+      "date": "2026-12-08",
+      "category": "",
+      "links": []
+    }
+  ],
   "notes": [
     {
       "title": "",
